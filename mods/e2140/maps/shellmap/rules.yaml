@@ -4,9 +4,6 @@ Player:
 World:
 	LuaScript:
 		Scripts: script.lua
-	CameraOvalMover:
-		DegreesPerSecond: 6
-		OvalRadius: 15000, 15000, 0
 	-SpawnStartingUnits:
 	-MapStartingLocations:
 	-StartGameNotification:

@@ -1,3 +1,5 @@
+CameraMovementPath = { camera1.Location, camera2.Location, camera3.Location }
+
 SetupUnits = function()
 	Trigger.AfterDelay(1, function()
 		Utils.Do(Map.NamedActors, function(a)
@@ -15,4 +17,6 @@ WorldLoaded = function()
 		ED.GrantCondition("enable-ed-ai")
 		UCS.GrantCondition("enable-ucs-ai")
 	end)
+
+	ViewportCamera.Move(CameraMovementPath, 1.5, 16, true)
 end

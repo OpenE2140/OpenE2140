@@ -2202,5 +2202,14 @@ Actors:
 	Actor172: shared_buildings_wall
 		Owner: ED
 		Location: 71,50
+	camera1: waypoint
+		Owner: Neutral
+		Location: 61,50
+	camera2: waypoint
+		Owner: Neutral
+		Location: 31,20
+	camera3: waypoint
+		Owner: Neutral
+		Location: 12,67
 
 Rules: rules.yaml, shellmap-ai.yaml
