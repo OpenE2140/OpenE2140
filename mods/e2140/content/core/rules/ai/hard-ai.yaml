@@ -52,6 +52,7 @@ Player:
 			shared_mcu_research_center: 1
 			shared_mcu_water_base: 1
 			ucs_mcu_pb_cannon: 1
+			ucs_mcu_sdi_defense: 1
 			ed_mcu_defense_tower: 1
 			ed_mcu_defense_tower_upgraded: 6
 			ed_mcu_heavy_defense_tower: 6
