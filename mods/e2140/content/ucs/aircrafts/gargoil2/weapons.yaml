@@ -1,6 +1,6 @@
 ucs_aircrafts_gargoil_ii:
 	Inherits: Smudges
-	ReloadDelay: 200
+	ReloadDelay: 50
 	Range: 6c896
 	MinRange: 0c512
 	Report: 4.smp
