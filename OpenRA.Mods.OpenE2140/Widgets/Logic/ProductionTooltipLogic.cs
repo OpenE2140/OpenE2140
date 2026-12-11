@@ -1,4 +1,4 @@
-﻿#region Copyright & License Information
+#region Copyright & License Information
 
 /*
  * Copyright (c) The OpenE2140 Developers and Contributors
@@ -11,6 +11,7 @@
 
 #endregion
 
+using System.Globalization;
 using JetBrains.Annotations;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Mods.Common.Widgets;
@@ -52,35 +53,43 @@ public class ProductionTooltipLogic : ChromeLogic
 		var costIcon = widget.Get<ImageWidget>("COST_ICON");
 		var descLabel = widget.Get<LabelWidget>("DESC");
 
+		var iconMargin = timeIcon.Bounds.X;
+
 		var font = Game.Renderer.Fonts[nameLabel.Font];
 		var descFont = Game.Renderer.Fonts[descLabel.Font];
+		var requiresFont = Game.Renderer.Fonts[requiresLabel.Font];
 		var formatBuildTime = new CachedTransform<int, string>(time => WidgetUtils.FormatTime(time, world.Timestep));
 
-		var padding = nameLabel.Bounds.ToRectangle().Location;
-		var iconWidth = timeIcon.Bounds.Width;
+		ActorInfo? lastActor = null;
+		var lastHotkey = Hotkey.Invalid;
+		var lastPowerState = pm?.Power ?? 0;
+		var descLabelY = descLabel.Bounds.Y;
+		var descLabelPadding = descLabel.Bounds.Height;
 
 		tooltipContainer.BeforeRender = () =>
 		{
 			var tooltipIcon = getTooltipIcon();
-			var actor = tooltipIcon?.Actor;
 
-			if (tooltipIcon == null || actor == null)
+			if (tooltipIcon == null || tooltipIcon.Actor == null)
 				return;
 
 			// Fetch data
-			var cost = 0;
+			var actor = tooltipIcon.Actor;
+			var hotkey = tooltipIcon.Hotkey?.GetValue() ?? Hotkey.Invalid;
+			var powerState = pm?.Power ?? 0;
+			if (actor == lastActor && hotkey == lastHotkey && powerState == lastPowerState)
+				return;
 
+			var cost = 0;
 			if (tooltipIcon.ProductionQueue != null)
 				cost = tooltipIcon.ProductionQueue.GetProductionCost(actor);
 			else
 			{
 				var valued = actor.TraitInfoOrDefault<ValuedInfo>();
-
 				if (valued != null)
 					cost = valued.Cost;
 			}
 
-			var hotkey = tooltipIcon.Hotkey?.GetValue() ?? Hotkey.Invalid;
 			var buildable = actor.TraitInfo<BuildableInfo>();
 
 			var power = 0;
@@ -90,132 +99,98 @@ public class ProductionTooltipLogic : ChromeLogic
 				actor = targetBuilding;
 			}
 
-			var tooltip = actor.TraitInfos<TooltipInfo>().FirstOrDefault();
+			var tooltip = actor.TraitInfos<TooltipInfo>().FirstOrDefault(info => info.EnabledByDefault);
+			var name = tooltip != null ? FluentProvider.GetMessage(tooltip.Name) : actor.Name;
 
 			var missingResearch = player.PlayerActor.TraitsImplementing<Researchable>()
 				.Where(researchable => researchable.RemainingDuration != 0 && buildable.Prerequisites.Contains(researchable.Info.Id))
 				.Select(researchable => researchable.Info.Name)
-				.ToArray();
-
-			var x = padding.X;
-			var y = padding.Y;
-			var x2 = x;
+				.ToList();
 
 			// Name
-			nameLabel.Text = tooltip?.Name ?? actor.Name;
-
-			var nameSize = font.Measure(nameLabel.Text);
-			nameLabel.Bounds = new WidgetBounds(x, y, nameSize.X, nameSize.Y);
-
-			y += nameLabel.Bounds.Height + padding.Y;
-			x2 = Math.Max(x2, nameLabel.Bounds.Right);
+			nameLabel.GetText = () => name;
+			var nameSize = font.Measure(name);
 
 			// Hotkey
+			var hotkeyWidth = 0;
 			hotkeyLabel.Visible = hotkey.IsValid();
 
 			if (hotkeyLabel.Visible)
 			{
-				hotkeyLabel.Text = $"({hotkey.DisplayString()})";
+				var hotkeyText = $"({hotkey.DisplayString()})";
 
-				var hotkeySize = font.Measure(hotkeyLabel.Text);
-				hotkeyLabel.Bounds = new WidgetBounds(nameLabel.Bounds.Right + padding.X, nameLabel.Bounds.Y, hotkeySize.X, hotkeySize.Y);
-
-				x2 = Math.Max(x2, hotkeyLabel.Bounds.Right);
+				hotkeyWidth = font.Measure(hotkeyText).X + 2 * nameLabel.Bounds.X;
+				hotkeyLabel.GetText = () => hotkeyText;
+				hotkeyLabel.Bounds.X = nameSize.X + 2 * nameLabel.Bounds.X;
 			}
 
-			// Requires
-			requiresLabel.Visible = missingResearch.Length > 0;
-
-			if (requiresLabel.Visible)
+			var requiresSize = int2.Zero;
+			if (missingResearch.Count > 0)
 			{
-				requiresLabel.Text = string.Join(", ", missingResearch);
-				requiresLabel.TextColor = Color.Red;
-
-				var requiredSize = font.Measure(requiresLabel.Text);
-				requiresLabel.Bounds = new WidgetBounds(x, y, requiredSize.X, requiredSize.Y);
-
-				y += requiresLabel.Bounds.Height + padding.Y;
-				x2 = Math.Max(x2, requiresLabel.Bounds.Right);
+				var requiresText = missingResearch.Select(r => FluentProvider.GetMessage(r)).JoinWith(", ");
+				requiresLabel.GetText = () => requiresText;
+				requiresLabel.GetColor = () => Color.Red;
+				requiresSize = requiresFont.Measure(requiresText);
+				requiresLabel.Visible = true;
+				descLabel.Bounds.Y = descLabelY + requiresLabel.Bounds.Height;
 			}
-
-			// Description
-			descLabel.Visible = !string.IsNullOrEmpty(buildable.Description);
-
-			if (descLabel.Visible)
+			else
 			{
-				descLabel.Text = buildable.Description.Replace("\\n", "\n");
-
-				var descSize = descFont.Measure(descLabel.Text);
-				descLabel.Bounds = new WidgetBounds(x, y, descSize.X, descSize.Y);
-
-				y += descLabel.Bounds.Height + padding.Y;
-				x2 = Math.Max(x2, descLabel.Bounds.Right);
-			}
-
-			var y2 = y;
-			x = x2 + padding.X;
-			y = padding.Y;
-			var x3 = x + iconWidth + padding.X;
-
-			// Cost
-			costIcon.Visible = costLabel.Visible = cost != 0;
-
-			if (costIcon.Visible)
-			{
-				costLabel.Text = cost.ToString();
-
-				costLabel.GetColor = () => cost < 0 ? Color.Green :
-					cost > pr.Cash + pr.Resources ? Color.Red : Color.White;
-
-				costIcon.Bounds.X = x;
-				costIcon.Bounds.Y = y;
-
-				var costSize = font.Measure(costLabel.Text);
-				costLabel.Bounds = new WidgetBounds(x3, y, costSize.X, costSize.Y);
-
-				y += costLabel.Bounds.Height + padding.Y;
-				x2 = Math.Max(x2, costLabel.Bounds.Right);
-			}
-
-			// Time
-			timeIcon.Visible = timeLabel.Visible = buildable.BuildDuration != 0;
-
-			if (timeLabel.Visible)
-			{
-				timeLabel.Text = formatBuildTime.Update(buildable.BuildDuration);
-
-				timeIcon.Bounds.X = x;
-				timeIcon.Bounds.Y = y;
-
-				var timeSize = font.Measure(timeLabel.Text);
-				timeLabel.Bounds = new WidgetBounds(x3, y, timeSize.X, timeSize.Y);
-
-				y += timeLabel.Bounds.Height + padding.Y;
-				x2 = Math.Max(x2, timeLabel.Bounds.Right);
+				requiresLabel.Visible = false;
+				descLabel.Bounds.Y = descLabelY;
 			}
 
 			// Power
-			powerIcon.Visible = powerLabel.Visible = power != 0;
+			var powerSize = new int2(0, 0);
+			var powerText = power.ToString(NumberFormatInfo.CurrentInfo);
+			powerLabel.GetText = () => powerText;
+			powerLabel.GetColor = () => power > 0 ? Color.Green :
+				pm == null || -power > pm.Power ? Color.Red : Color.White;
+			powerLabel.Visible = power != 0;
+			powerIcon.Visible = power != 0;
+			powerSize = font.Measure(powerText);
 
-			if (powerLabel.Visible)
-			{
-				powerLabel.Text = power.ToString();
+			// Time
+			var timeText = formatBuildTime.Update(buildable.BuildDuration);
+			timeLabel.GetText = () => timeText;
+			timeLabel.Visible = buildable.BuildDuration != 0;
+			timeIcon.Visible = buildable.BuildDuration != 0;
+			var timeSize = font.Measure(timeText);
 
-				powerLabel.GetColor = () => power > 0 ? Color.Green :
-					pm == null || -power > pm.Power ? Color.Red : Color.White;
+			// Cost
+			var costText = cost.ToString(NumberFormatInfo.CurrentInfo);
+			costLabel.GetText = () => costText;
+			costLabel.GetColor = () => cost < 0 ? Color.Green :
+				cost > pr.Cash + pr.Resources ? Color.Red : Color.White;
+			costLabel.Visible = true;
+			costIcon.Visible = true;
+			var costSize = font.Measure(costText);
 
-				powerIcon.Bounds.X = x;
-				powerIcon.Bounds.Y = y;
+			// Description
+			var desc = string.IsNullOrEmpty(buildable.Description) ? "" : FluentProvider.GetMessage(buildable.Description.Replace("\\n", "\n"));
+			descLabel.GetText = () => desc;
+			var descSize = descFont.Measure(desc);
+			descLabel.Bounds.Width = descSize.X;
+			descLabel.Bounds.Height = descSize.Y + descLabelPadding;
 
-				var powerSize = font.Measure(powerLabel.Text);
-				powerLabel.Bounds = new WidgetBounds(x3, y, powerSize.X, powerSize.Y);
+			var leftWidth = new[] { nameSize.X + hotkeyWidth, requiresSize.X, descSize.X }.Aggregate(Math.Max);
+			var rightWidth = new[] { powerSize.X, timeSize.X, costSize.X }.Aggregate(Math.Max);
 
-				y += powerLabel.Bounds.Height + padding.Y;
-				x2 = Math.Max(x2, powerLabel.Bounds.Right);
-			}
+			timeIcon.Bounds.X = powerIcon.Bounds.X = costIcon.Bounds.X = leftWidth + 2 * nameLabel.Bounds.X;
+			timeLabel.Bounds.X = powerLabel.Bounds.X = costLabel.Bounds.X = timeIcon.Bounds.Right + iconMargin;
+			widget.Bounds.Width = leftWidth + rightWidth + 3 * nameLabel.Bounds.X + timeIcon.Bounds.Width + iconMargin;
 
-			widget.Bounds.Width = x2 + padding.X;
-			widget.Bounds.Height = Math.Max(y2, y);
+			// Set the bottom margin to match the left margin
+			var leftHeight = descLabel.Bounds.Bottom + descLabel.Bounds.X;
+
+			// Set the bottom margin to match the top margin
+			var rightHeight = (powerLabel.Visible ? powerIcon.Bounds.Bottom : timeIcon.Bounds.Bottom) + costIcon.Bounds.Top;
+
+			widget.Bounds.Height = Math.Max(leftHeight, rightHeight);
+
+			lastActor = actor;
+			lastHotkey = hotkey;
+			lastPowerState = powerState;
 		};
 	}
 
