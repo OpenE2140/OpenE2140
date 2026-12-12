@@ -46,7 +46,7 @@ ed_aircrafts_thunder:
 		Actor: ed_aircrafts_thunder_husk
 		RequiresCondition: !airborne
 	Encyclopedia:
-		Category: ED - Aircrafts
+		Category: ED - Aircraft
 		Order: 2
 		Animation: DATABASE/PM14.FLC
 		Title: THUNDER - Battle Helicopter

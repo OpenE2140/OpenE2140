@@ -42,7 +42,7 @@ ucs_aircrafts_gargoil:
 		Actor: ucs_aircrafts_gargoil_husk
 		RequiresCondition: !airborne
 	Encyclopedia:
-		Category: UCS - Aircrafts
+		Category: UCS - Aircraft
 		Order: 1
 		Animation: DATABASE/BT15.FLC
 		Title: GARGOIL - lightly armed anti-gravity flier

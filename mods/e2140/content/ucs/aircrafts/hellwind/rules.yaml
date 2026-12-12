@@ -45,7 +45,7 @@ ucs_aircrafts_hellwind:
 		ResetOnFire: True
 		Count: 4
 	Encyclopedia:
-		Category: UCS - Aircrafts
+		Category: UCS - Aircraft
 		Order: 2
 		Animation: DATABASE/BT16.FLC
 		Title: HELLWIND - Anti-gravity Bomber

@@ -51,7 +51,7 @@ ed_aircrafts_storm:
 		Actor: ed_aircrafts_storm_husk
 		RequiresCondition: !airborne
 	Encyclopedia:
-		Category: ED - Aircrafts
+		Category: ED - Aircraft
 		Order: 1
 		Animation: DATABASE/PM13.FLC
 		Title: STORM - Reconnaissance Helicopter

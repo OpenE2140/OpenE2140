@@ -48,7 +48,7 @@ ed_aircrafts_hat:
 	UpdatesPlayerStatistics:
 		AddToArmyValue: false
 	Encyclopedia:
-		Category: ED - Aircrafts
+		Category: ED - Aircraft
 		Order: 3
 		Animation: DATABASE/PM15.FLC
 		Title: HAT - Transport Helicopter

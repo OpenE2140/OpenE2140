@@ -37,7 +37,7 @@ ed_aircrafts_nemezis:
 		Actor: ed_aircrafts_nemezis_husk
 		RequiresCondition: !airborne
 	Encyclopedia:
-		Category: ED - Aircrafts
+		Category: ED - Aircraft
 		Order: 4
 		Animation: DATABASE/MP2_BOMB.FLC
 		Title: NEMEZIS - Heavy Nuclear Bomber

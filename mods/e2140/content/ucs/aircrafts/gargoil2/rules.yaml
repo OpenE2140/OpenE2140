@@ -37,7 +37,7 @@ ucs_aircrafts_gargoil_ii:
 		Actor: ucs_aircrafts_gargoil_ii_husk
 		RequiresCondition: !airborne
 	Encyclopedia:
-		Category: UCS - Aircrafts
+		Category: UCS - Aircraft
 		Order: 3
 		Animation: DATABASE/MP2_GARG.FLC
 		Title: GARGOIL II

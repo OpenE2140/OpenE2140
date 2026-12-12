@@ -40,7 +40,7 @@ ed_defenses_heavy_defense_tower:
 		Armor: Resistant to conventional weapons, small rockets and fire
 		Armament: Triple launcher for heavy rockets, can be upgraded with an ion-cannon.
 		Resistance: High
-		Description: The heavy defense tower is the big brother of the defense tower standing approximately 20 ft. high. It has heavy armor-plating and triple launchers for heavy, self-guided rockets. It can be upgraded by a heavy ion-cannon when the technology for its construction has been invented.
+		Description: The heavy defense tower is the big brother of the defense tower standing approximately 20 ft. high. It has heavy armor-plating and triple launchers for heavy, self-guided rockets. It can be upgraded with heavy ion-cannon when the technology for its construction has been invented.
 
 ed_mcu_heavy_defense_tower:
 	Inherits@1: ^SharedVehicleMcu

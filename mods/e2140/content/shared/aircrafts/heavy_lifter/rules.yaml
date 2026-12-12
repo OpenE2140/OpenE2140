@@ -71,7 +71,7 @@ shared_aircrafts_heavy_lifter:
 		Actor: shared_aircrafts_heavy_lifter_husk
 		RequiresCondition: !airborne
 	Encyclopedia:
-		Category: Shared - Aircrafts
+		Category: Shared - Aircraft
 		Order: 1
 		Animation: DATABASE/N04.FLC
 		Title: Heavy Lifter - Heavy Air-Transport Unit
