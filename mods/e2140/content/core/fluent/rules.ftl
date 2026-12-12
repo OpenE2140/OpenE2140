@@ -20,7 +20,25 @@ dropdown-rush-protection-time =
     .description = For specified period of time areas around spawn points are protected from enemies.
     Enemy units entering the protected area receive damage over time
 
+options-rush-protection-time =
+    .no-limit = No protection
+    .options =
+        { $minutes ->
+            [one] { $minutes } minute
+           *[other] { $minutes } minutes
+        }
+
 notification-rush-protection-enemy-attacking = Enemies are attacking!
+
+label-rush-protection-time-countdown = Rush protection: {$time} remaining
+
+notification-rush-protection-time-warning =
+    { $minutes ->
+        [one] Rush protection will be disabled in { $minutes } minute
+        *[other] Rush protection will be disabled in { $minutes } minutes
+    }
+notification-rush-protection-disabled = Rush protection is disabled.
+
 
 ## ai.yaml
 bot-easy =
