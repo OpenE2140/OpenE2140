@@ -203,3 +203,36 @@ label-opene2140-map-generator-choice-civilian-density-very-high =
    .label = Very High
 label-opene2140-map-generator-choice-civilian-density-max =
    .label = Maximum
+
+# Encyclopedia
+
+actor-encyclopedia-armor-heavy = Heavy
+actor-encyclopedia-armor-medium = Medium
+actor-encyclopedia-armor-light = Light
+
+actor-encyclopedia-resistance-high = High
+actor-encyclopedia-resistance-medium = Medium
+
+actor-encyclopedia-armament-none = None
+
+actor-encyclopedia-category-ed-buildings = ED - Buildings
+actor-encyclopedia-category-ucs-buildings = UCS - Buildings
+actor-encyclopedia-category-shared-buildings = Shared - Buildings
+actor-encyclopedia-category-ed-vehicles = ED - Vehicles
+actor-encyclopedia-category-ucs-vehicles = UCS - Vehicles
+actor-encyclopedia-category-ed-infantry = ED - Infantry
+actor-encyclopedia-category-ucs-infantry = UCS - Infantry
+actor-encyclopedia-category-ed-ships = ED - Ships
+actor-encyclopedia-category-ucs-ships = UCS - Ships
+actor-encyclopedia-category-ed-aircraft = ED - Aircraft
+actor-encyclopedia-category-ucs-aircraft = UCS - Aircraft
+actor-encyclopedia-category-shared-aircraft = Shared - Aircraft
+
+actor-encyclopedia-armor-label = Armor: { $armor }
+actor-encyclopedia-armament-label = Armament: { $armament }
+actor-encyclopedia-resistance-label = Resistance: { $resistance }
+actor-encyclopedia-price-label = Price: { $price }
+actor-encyclopedia-energy-none = Energy usage: None - contains a power generator
+actor-encyclopedia-energy-supplies = Energy supplied: { $amount } energy units
+actor-encyclopedia-energy-requirements = Energy requirements: { $amount } energy units
+actor-encyclopedia-research-requirements = Research requirements: { $research }
