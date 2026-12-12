@@ -12,22 +12,49 @@
 #endregion
 
 using JetBrains.Annotations;
+using OpenRA.Traits;
 
 namespace OpenRA.Mods.OpenE2140.Traits;
 
 [UsedImplicitly(ImplicitUseTargetFlags.WithMembers)]
-public class EncyclopediaInfo : Common.Traits.EncyclopediaInfo
+public class EncyclopediaInfo : TraitInfo
 {
+	[FluentReference(optional: true)]
+	[Desc("Explains the purpose in the in-game encyclopedia.")]
+	public readonly string? Description;
+
+	[Desc("Number for ordering the list.")]
+	public readonly int Order;
+
+	[FieldLoader.Require]
+	[FluentReference]
+	[Desc("Group under this heading.")]
+	public readonly string Category = null!;
+
 	[Desc("The file with animation to play.",
 		"Currently supported are all video formats that the OpenRA engine supports plus sprite sheets (in any supported format).")]
 	public readonly string? Animation;
 
-	[Desc("The Long title.")]
+	[Desc("The long title.")]
+	[FluentReference(optional: true)]
 	public readonly string? Title;
 
-	[Desc("Just meta data which we display properly...")]
+	[Desc("Armor; cosmetic value just for encylopedia.")]
+	[FluentReference(optional: true)]
 	public readonly string? Armor;
 
+	[Desc("Armament; cosmetic value just for encylopedia.")]
+	[FluentReference(optional: true)]
 	public readonly string? Armament;
+
+	[Desc("Resistance; cosmetic value just for encylopedia.")]
+	[FluentReference(optional: true)]
 	public readonly string? Resistance;
+
+	public override object Create(ActorInitializer init) { return Encyclopedia.Instance; }
+}
+
+public readonly struct Encyclopedia
+{
+	public static readonly object Instance = default(Encyclopedia);
 }
