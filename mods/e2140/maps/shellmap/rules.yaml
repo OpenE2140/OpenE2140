@@ -36,3 +36,14 @@ shared_buildings_wall:
 ^DisabledActor:
 	KillsSelf:
 		RequiresCondition: VehicleDisabled
+
+# UCS ground army is a bit weak, give them small buff. Better solution is to teach AI to use Shadows/Screamers properly though.
+ucs_vehicles_spider:
+	Health:
+		HP: 600 # Original: 300
+ucs_vehicles_spider_ii:
+	Health:
+		HP: 700 # Original: 400
+ucs_vehicles_tiger_assault:
+	Health:
+		HP: 700 # Original: 400
