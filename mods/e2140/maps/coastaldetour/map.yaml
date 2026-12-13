@@ -1969,3 +1969,5 @@ Actors:
 		Location: 72,43
 
 Rules: rules.yaml
+
+FluentMessages: map.ftl

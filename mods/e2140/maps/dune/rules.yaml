@@ -14,4 +14,4 @@ shared_mcu_water_base:
 
 World:
 	MissionData:
-		Briefing: There is no movement penalty on sand.
+		Briefing: briefing

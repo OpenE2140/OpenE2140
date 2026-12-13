@@ -728,3 +728,5 @@ Actors:
 Rules: rules.yaml
 
 Sequences: sequences.yaml
+
+FluentMessages: map.ftl
