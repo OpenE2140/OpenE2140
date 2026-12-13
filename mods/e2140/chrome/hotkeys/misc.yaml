@@ -2,16 +2,16 @@
 -Sell:
 
 PowerDown: X
-	Description: Power-down mode
+	Description: hotkey-description-power-down
 	Types: OrderGenerator
-	Contexts: Player
+	Contexts: player
 
 SelfDestruct: Z
-	Description: Self-destruct mode
+	Description: hotkey-description-self-destruct
 	Types: OrderGenerator
-	Contexts: Player
+	Contexts: player
 
 BuildWall: L
-	Description: Build wall
+	Description: hotkey-description-build-wall
 	Types: OrderGenerator
-	Contexts: Player
+	Contexts: player

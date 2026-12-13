@@ -69,6 +69,7 @@ Cursors:
 
 FluentMessages:
 	e2140|chrome/fluent/chrome.ftl
+	e2140|chrome/fluent/hotkeys.ftl
 
 Fonts:
 	Tiny:
