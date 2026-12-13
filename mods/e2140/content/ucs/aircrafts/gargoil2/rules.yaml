@@ -2,7 +2,7 @@ ucs_aircrafts_gargoil_ii:
 	Inherits@1: ^UcsAircraft
 	Inherits@2: ^CoreAttackAircraft
 	Tooltip:
-		Name: GARGOIL II
+		Name: actor-ucs-aircrafts-gargoil-ii.name
 	Valued:
 		Cost: 900
 	Buildable:
@@ -11,7 +11,7 @@ ucs_aircrafts_gargoil_ii:
 		BuildDuration: 100
 		BuildPaletteOrder: 30
 		Prerequisites: Flying
-		Description: Heavy aircraft armed with heavy rocket launcher.
+		Description: actor-ucs-aircrafts-gargoil-ii.description
 	Selectable:
 		Bounds: 960, 688, 0, 0
 	Health:
@@ -37,18 +37,18 @@ ucs_aircrafts_gargoil_ii:
 		Actor: ucs_aircrafts_gargoil_ii_husk
 		RequiresCondition: !airborne
 	Encyclopedia:
-		Category: UCS - Aircraft
+		Category: actor-encyclopedia-category-ucs-aircraft
 		Order: 3
 		Animation: DATABASE/MP2_GARG.FLC
-		Title: GARGOIL II
-		Armor: Heavy rockets
-		Armament: Light
-		Description: A better, modernized version of its predecessor, the Gargoil Reconnaissance Plane, the GARGOIL II is ideal for directly attacking structures and individual units. Equipped with heavy rockets, this fast, compact fighting machine is a central element of the UCS Air Force. However, due to its light armor, the GARGOIL II should not be used against massed enemy units.
+		Title: actor-ucs-aircrafts-gargoil-ii-encyclopedia.title
+		Armor: actor-ucs-aircrafts-gargoil-ii-encyclopedia.armor
+		Armament: actor-ucs-aircrafts-gargoil-ii-encyclopedia.armament
+		Description: actor-ucs-aircrafts-gargoil-ii-encyclopedia.description
 
 ucs_aircrafts_gargoil_ii_falling_husk:
 	Inherits: ^CoreAircraftFallingHusk
 	Tooltip:
-		Name: Gargoil II
+		Name: actor-ucs-aircrafts-gargoil-ii-falling-husk-name
 	RevealsShroud:
 		Range: 6c896
 	RenderSprites:
@@ -58,4 +58,4 @@ ucs_aircrafts_gargoil_ii_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskBurnsSmallFire
 	Tooltip:
-		Name: Husk (GARGOIL II)
+		Name: actor-ucs-aircrafts-gargoil-ii-husk-name

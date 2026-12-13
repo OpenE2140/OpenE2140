@@ -2,7 +2,7 @@ ucs_vehicles_goliath:
 	Inherits@1: ^UcsVehicle
 	Inherits@2: ^CoreArmedSelf
 	Tooltip:
-		Name: GOLIATH
+		Name: actor-ucs-vehicles-goliath.name
 	Valued:
 		Cost: 600
 	Buildable:
@@ -11,7 +11,7 @@ ucs_vehicles_goliath:
 		BuildDuration: 75
 		BuildPaletteOrder: 140
 		Prerequisites: AiMine
-		Description: Rams into enemy units or buildings and explodes.
+		Description: actor-ucs-vehicles-goliath.description
 	Selectable:
 		Bounds: 896, 864, 0, 0
 	Health:
@@ -39,16 +39,16 @@ ucs_vehicles_goliath:
 		Actor: ucs_vehicles_goliath_husk
 		RequiresCondition: !triggered
 	Encyclopedia:
-		Category: UCS - Vehicles
+		Category: actor-encyclopedia-category-ucs-vehicles
 		Order: 14
 		Animation: DATABASE/MP2_GOL.FLC
-		Title: GOLIATH
-		Armor: Medium
-		Armament: Heavy explosives
-		Description: This newly developed kamikaze-unit is a very effective weapon in the arsenal. The GOLIATH approaches its target and crashes right into it. Its comparatively heavy load of explosives causes noticeable damage in even the most heavily armed units and structures.
+		Title: actor-ucs-vehicles-goliath-encyclopedia.title
+		Armor: actor-encyclopedia-armor-medium
+		Armament: actor-ucs-vehicles-goliath-encyclopedia.armament
+		Description: actor-ucs-vehicles-goliath-encyclopedia.description
 
 ucs_vehicles_goliath_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskBurnsSmallFire
 	Tooltip:
-		Name: Husk (GOLIATH)
+		Name: actor-ucs-vehicles-goliath-husk-name

@@ -2,7 +2,7 @@ ucs_infantry_silver_max:
 	Inherits@1: ^UcsInfantry
 	Inherits@2: ^CoreArmedSelfInfantry
 	Tooltip:
-		Name: SILVER MAX
+		Name: actor-ucs-infantry-silver-max.name
 	Valued:
 		Cost: 100
 	Buildable:
@@ -11,7 +11,7 @@ ucs_infantry_silver_max:
 		BuildDuration: 100
 		BuildPaletteOrder: 30
 		Prerequisites: LightPlasmaCannon
-		Description: Infantry armed with plasma cannon.\nCan capture enemy buildings.\nCan reinforce own buildings.
+		Description: actor-ucs-infantry-silver-max.description
 	Health:
 		HP: 28
 	RevealsShroud:
@@ -32,10 +32,10 @@ ucs_infantry_silver_max:
 	WithMuzzleOverlay@muzzle:
 		IgnoreOffset: True
 	Encyclopedia:
-		Category: UCS - Infantry
+		Category: actor-encyclopedia-category-ucs-infantry
 		Order: 3
 		Animation: DATABASE/S03.FLC
-		Title: SILVER MAX
-		Armor: Lightweight
-		Armament: Plasma gun
-		Description: SILVER MAX units, armed with plasma cannons, are a danger to mobile units and even heavily armored vehicles.
+		Title: actor-ucs-infantry-silver-max-encyclopedia.title
+		Armor: actor-ucs-infantry-silver-max-encyclopedia.armor
+		Armament: actor-ucs-infantry-silver-max-encyclopedia.armament
+		Description: actor-ucs-infantry-silver-max-encyclopedia.description

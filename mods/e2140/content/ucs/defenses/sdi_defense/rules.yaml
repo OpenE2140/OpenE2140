@@ -1,7 +1,7 @@
 ucs_buildings_sdi_defense:
 	Inherits: ^CoreBuilding
 	Tooltip:
-		Name: SDI Defence
+		Name: actor-ucs-buildings-sdi-defense-name
 	Health:
 		HP: 500
 	Power:
@@ -48,19 +48,19 @@ ucs_buildings_sdi_defense:
 	Selectable:
 		Bounds: 2064, 1984, -64, 48
 	Encyclopedia:
-		Category: UCS - Buildings
+		Category: actor-encyclopedia-category-ucs-buildings
 		Order: 25
 		Animation: DATABASE/MP2_SDI.FLC
-		Title: SDI Defence
-		Armor: Light
-		Armament: None
-		Resistance: Medium
-		Description: This structure serves exclusively as protection against the enemy's nuclear rockets. With its three lasers, this structure can destroy any oncoming nuclear rockets within a medium radius before they land.
+		Title: actor-ucs-buildings-sdi-defense-encyclopedia.title
+		Armor: actor-encyclopedia-armor-light
+		Armament: actor-encyclopedia-armament-none
+		Resistance: actor-encyclopedia-resistance-medium
+		Description: actor-ucs-buildings-sdi-defense-encyclopedia.description
 
 ucs_mcu_sdi_defense:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile SDI Defence
+		Name: actor-ucs-mcu-sdi-defense.name
 	Transforms:
 		IntoActor: ucs_buildings_sdi_defense
 	SdiDefenseMcuDeployOverlay:
@@ -72,6 +72,6 @@ ucs_mcu_sdi_defense:
 		BuildDuration: 138
 		BuildPaletteOrder: 40
 		Prerequisites: PlasmaWeapons, ucs_buildings_pb_control
-		Description: Shoots down incoming nukes.
+		Description: actor-ucs-mcu-sdi-defense.description
 	WithTextDecoration:
 		Text: SDI Defence

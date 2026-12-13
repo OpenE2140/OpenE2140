@@ -1,7 +1,7 @@
 ucs_vehicles_wtp_100:
 	Inherits: ^UcsVehicle
 	Tooltip:
-		Name: WTP 100
+		Name: actor-ucs-vehicles-wtp-100.name
 	Valued:
 		Cost: 1000
 	Buildable:
@@ -10,7 +10,7 @@ ucs_vehicles_wtp_100:
 		BuildDuration: 100
 		BuildPaletteOrder: 90
 		Prerequisites: NuclearEngine
-		Description: General-purpose transport.\nCarries infantry and vehicles.\nCan travel on water.\nUnarmed.
+		Description: actor-ucs-vehicles-wtp-100.description
 	Selectable:
 		Bounds: 1664, 1472, 0, 0
 	Health:
@@ -41,13 +41,13 @@ ucs_vehicles_wtp_100:
 		RequiresSelection: true
 	-Passenger:
 	Encyclopedia:
-		Category: UCS - Vehicles
+		Category: actor-encyclopedia-category-ucs-vehicles
 		Order: 12
 		Animation: DATABASE/BT12.FLC
-		Title: WTP 100 - Air-cushion Transporter
-		Armor: Medium
-		Armament: None
-		Description: The WTP 100 is an unarmed, amphibious air-cushion transporter with two conventional forms of impulsion giving it medium levels of speed on both land and water.\nThe WTP transports up to six small battle or five small units and a vehicle.\nBut you must load the lightweight battle units first.\nThe weapons of any vehicle being transported by the WTP 100 are fully functional.
+		Title: actor-ucs-vehicles-wtp-100-encyclopedia.title
+		Armor: actor-encyclopedia-armor-medium
+		Armament: actor-encyclopedia-armament-none
+		Description: actor-ucs-vehicles-wtp-100-encyclopedia.description
 
 # WTP 100 has special locomotor as it can move on water.
 # In E2140 however, it has slighly lower speed on sand.
@@ -71,4 +71,4 @@ ucs_vehicles_wtp_100_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskBurnsBigFire
 	Tooltip:
-		Name: Husk (WTP 100)
+		Name: actor-ucs-vehicles-wtp-100-husk-name

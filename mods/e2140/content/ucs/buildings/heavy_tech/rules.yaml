@@ -1,7 +1,7 @@
 ucs_buildings_heavy_tech:
 	Inherits: ^CoreElevatorFactory
 	Tooltip:
-		Name: Heavy Tech
+		Name: actor-ucs-buildings-heavy-tech-name
 	Health:
 		HP: 1000
 	Power:
@@ -76,19 +76,19 @@ ucs_buildings_heavy_tech:
 		RequiresCondition: !Transforming
 		PauseOnCondition: !Powered || IsDead
 	Encyclopedia:
-		Category: UCS - Buildings
+		Category: actor-encyclopedia-category-ucs-buildings
 		Order: 3
 		Animation: DATABASE/X19.FLC
-		Title: UCS Production Center for Heavyweight Battle Units
-		Armor: Resistant to conventional weapons
-		Armament: None
-		Resistance: Medium
-		Description: This complex (so called Heavy Tech), most parts of which are underground, produces heavyweight battle units. The assembly takes place underground.\nThe units are then transported to the surface where they leave the factory via a large sluice.
+		Title: actor-ucs-buildings-heavy-tech-encyclopedia.title
+		Armor: actor-ucs-buildings-heavy-tech-encyclopedia.armor
+		Armament: actor-encyclopedia-armament-none
+		Resistance: actor-encyclopedia-resistance-medium
+		Description: actor-ucs-buildings-heavy-tech-encyclopedia.description
 
 ucs_mcu_heavy_tech:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Heavy Tech
+		Name: actor-ucs-mcu-heavy-tech.name
 	Transforms:
 		IntoActor: ucs_buildings_heavy_tech
 	Valued:
@@ -99,6 +99,6 @@ ucs_mcu_heavy_tech:
 		BuildDuration: 125
 		BuildPaletteOrder: 30
 		Prerequisites: anypower
-		Description: Allows production of vehicles and mechs.
+		Description: actor-ucs-mcu-heavy-tech.description
 	WithTextDecoration:
 		Text: Heavy Tech

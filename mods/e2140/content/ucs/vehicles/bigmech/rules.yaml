@@ -3,7 +3,7 @@ ucs_vehicles_big_mech:
 	Inherits@2: ^CoreArmedSelf
 	Inherits@3: ^LeavesBigMechTracks
 	Tooltip:
-		Name: BIG MECH
+		Name: actor-ucs-vehicles-big-mech.name
 	Valued:
 		Cost: 1500
 	Buildable:
@@ -12,7 +12,7 @@ ucs_vehicles_big_mech:
 		BuildDuration: 113
 		BuildPaletteOrder: 130
 		Prerequisites: Teleportation
-		Description: Super heavy mech armed with rocket launchers.\nCan target air units.
+		Description: actor-ucs-vehicles-big-mech.description
 	Selectable:
 		Bounds: 1360, 1360, 0, 0
 	Health:
@@ -47,19 +47,19 @@ ucs_vehicles_big_mech:
 	# Big Mech is too heavy and big to be transported by vehicle transporters (WTP 100 and WTRN)
 	-Passenger:
 	Encyclopedia:
-		Category: UCS - Vehicles
+		Category: actor-encyclopedia-category-ucs-vehicles
 		Order: 13
 		Animation: DATABASE/MP2_MECH.FLC
-		Title: BIG MECH
-		Armor: Heavy
-		Armament: Two light rocket launchers
-		Description: At first glance, this heavily armed battle machine doesn't seem very impressively equipped. But rest assured, the BIG MECH is definitely one of the UCS' most impressive weapons. Its two fast-firing light rocket launchers fire 16 rockets in a row and take very little time to load.
+		Title: actor-ucs-vehicles-big-mech-encyclopedia.title
+		Armor: actor-encyclopedia-armor-heavy
+		Armament: actor-ucs-vehicles-big-mech-encyclopedia.armament
+		Description: actor-ucs-vehicles-big-mech-encyclopedia.description
 
 ucs_vehicles_big_mech_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskBurnsBigFire
 	Tooltip:
-		Name: Husk (BIG MECH)
+		Name: actor-ucs-vehicles-big-mech-husk-name
 	WithFacingSpriteBody@shadow:
 		Sequence: shadow
 		Name: shadow

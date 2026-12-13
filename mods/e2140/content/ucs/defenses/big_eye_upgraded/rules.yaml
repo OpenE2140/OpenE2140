@@ -1,7 +1,7 @@
 ucs_defenses_big_eye_upgraded:
 	Inherits: ^CoreTower
 	Tooltip:
-		Name: Big Eye Upgr.
+		Name: actor-ucs-defenses-big-eye-upgraded-name
 	Health:
 		HP: 300
 	Building:
@@ -27,7 +27,7 @@ ucs_defenses_big_eye_upgraded:
 ucs_mcu_big_eye_upgraded:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Big Eye Upgr.
+		Name: actor-ucs-mcu-big-eye-upgraded.name
 	Transforms:
 		Offset: 0,0
 		IntoActor: ucs_defenses_big_eye_upgraded
@@ -39,6 +39,6 @@ ucs_mcu_big_eye_upgraded:
 		BuildDuration: 75
 		BuildPaletteOrder: 25
 		Prerequisites: LightPlasmaCannon, ucs_buildings_heavy_tech, HeavyRockets
-		Description: Advanced defense.\nArmed with heavy plasma cannon.
+		Description: actor-ucs-mcu-big-eye-upgraded.description
 	WithTextDecoration:
 		Text: Big Eye Upgr.

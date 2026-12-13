@@ -1,7 +1,7 @@
 ucs_buildings_pb_control:
 	Inherits: ^CoreBuilding
 	Tooltip:
-		Name: PB Control
+		Name: actor-ucs-buildings-pb-control-name
 	Health:
 		HP: 500
 	Power:
@@ -30,19 +30,19 @@ ucs_buildings_pb_control:
 	ProvidesPrerequisite:
 		RequiresCondition: !Transforming
 	Encyclopedia:
-		Category: UCS - Buildings
+		Category: actor-encyclopedia-category-ucs-buildings
 		Order: 20
 		Animation: DATABASE/X20.FLC
-		Title: Plasma Control Center
-		Armor: Protected from traditional weapons
-		Armament: None
-		Resistance: Medium
-		Description: This control center is responsible for the entire Plasma Blast, a new UCS invention. The Eurasian Dynasty still uses long distance atomic rockets, whereas the UCS has this new, even more powerful, technology. Plasma Blast is a plasma cannon with a very strong plasma laser beam. You can destroy long distance targets using the plasma laser beam as a transport medium for a large number of plasma bombs.\n\nThis Control Center must be built before stationary Plasma Blasts can be constructed.
+		Title: actor-ucs-buildings-pb-control-encyclopedia.title
+		Armor: actor-ucs-buildings-pb-control-encyclopedia.armor
+		Armament: actor-encyclopedia-armament-none
+		Resistance: actor-encyclopedia-resistance-medium
+		Description: actor-ucs-buildings-pb-control-encyclopedia.description
 
 ucs_mcu_pb_control:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile PB Control
+		Name: actor-ucs-mcu-pb-control.name
 	Transforms:
 		IntoActor: ucs_buildings_pb_control
 	Valued:
@@ -53,6 +53,6 @@ ucs_mcu_pb_control:
 		BuildDuration: 138
 		BuildPaletteOrder: 100
 		Prerequisites: PlasmaWeapons, shared_buildings_research_center
-		Description: This control center is responsible\nfor managing Plasma Blast weapons.\nAllows production of PB Cannon.
+		Description: actor-ucs-mcu-pb-control.description
 	WithTextDecoration:
 		Text: PB Control

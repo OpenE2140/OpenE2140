@@ -2,7 +2,7 @@ ucs_infantry_silver_one:
 	Inherits@1: ^UcsInfantry
 	Inherits@2: ^CoreArmedSelfInfantry
 	Tooltip:
-		Name: SILVER ONE
+		Name: actor-ucs-infantry-silver-one.name
 	Valued:
 		Cost: 50
 	Buildable:
@@ -10,7 +10,7 @@ ucs_infantry_silver_one:
 		Queue: Infantry.UCS
 		BuildDuration: 50
 		BuildPaletteOrder: 10
-		Description: Infantry armed with machine gun.\nCan capture enemy buildings.\nCan reinforce own buildings.
+		Description: actor-ucs-infantry-silver-one.description
 	Health:
 		HP: 28
 	RevealsShroud:
@@ -21,10 +21,10 @@ ucs_infantry_silver_one:
 		MuzzlePalette:
 	WithMuzzleOverlay@muzzle:
 	Encyclopedia:
-		Category: UCS - Infantry
+		Category: actor-encyclopedia-category-ucs-infantry
 		Order: 1
 		Animation: DATABASE/S01.FLC
-		Title: SILVER ONE
-		Armor: Lightweight
-		Armament: Large machine gun
-		Description: SILVER series battle units are similar in form to a human skeleton 2m tall, their chassis is made of titan and has a hydraulic motor. SILVER battle units have a type 7 MinNuclear reactor and a protective alloy made of different elements. The MinNuclear reactor also has a self-destruct device. These multifunctional battle units are controlled by the new XPARC 2000B family of processors, making the SILVER units excellent tactical and strategic battle units. There are always seven of these SILVER battle units in a group; a great attack group for taking over enemy buildings.\n\nSILVER ONE is armed with a large machine gun and is ideal for fighting androids and lightly-armored vehicles.
+		Title: actor-ucs-infantry-silver-one-encyclopedia.title
+		Armor: actor-ucs-infantry-silver-one-encyclopedia.armor
+		Armament: actor-ucs-infantry-silver-one-encyclopedia.armament
+		Description: actor-ucs-infantry-silver-one-encyclopedia.description

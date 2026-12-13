@@ -3,7 +3,7 @@ ucs_vehicles_t100:
 	Inherits@2: ^CoreVehicleTurret
 	Inherits@3: ^LeavesT100Tracks
 	Tooltip:
-		Name: T 100
+		Name: actor-ucs-vehicles-t100.name
 	Valued:
 		Cost: 130
 	Buildable:
@@ -11,7 +11,7 @@ ucs_vehicles_t100:
 		Queue: Vehicle.UCS
 		BuildDuration: 63
 		BuildPaletteOrder: 10
-		Description: Vehicle armed with machine gun.
+		Description: actor-ucs-vehicles-t100.description
 	Selectable:
 		Bounds: 480, 384, 0, 0
 	Health:
@@ -41,17 +41,17 @@ ucs_vehicles_t100:
 	SpawnActorOnDeath:
 		Actor: ucs_vehicles_t100_husk
 	Encyclopedia:
-		Category: UCS - Vehicles
+		Category: actor-encyclopedia-category-ucs-vehicles
 		Order: 1
 		Animation: DATABASE/BT01.FLC
-		Title: T 100 - lightweight track vehicle
-		Armor: Lightweight
-		Armament: Two 1" machine guns
-		Description: The T 100 is mainly used to destroy type A androids, using its two rotating 22mm machine guns.\nIt is a small unit, hugging the terrain, making it hard for larger vehicles to sight and target it.
+		Title: actor-ucs-vehicles-t100-encyclopedia.title
+		Armor: actor-ucs-vehicles-t100-encyclopedia.armor
+		Armament: actor-ucs-vehicles-t100-encyclopedia.armament
+		Description: actor-ucs-vehicles-t100-encyclopedia.description
 
 ucs_vehicles_t100_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskThrowsTurret
 	Inherits@3: ^HuskBurnsSmallFire
 	Tooltip:
-		Name: Husk (T 100)
+		Name: actor-ucs-vehicles-t100-husk-name

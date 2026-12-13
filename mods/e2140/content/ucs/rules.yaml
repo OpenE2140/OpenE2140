@@ -1,8 +1,8 @@
 ^CoreWorld:
 	Faction@UCS:
-		Name: UCS
+		Name: faction-ucs.name
 		InternalName: ucs
-		Description: United Civilized States
+		Description: faction-ucs.description
 
 World:
 	StartingUnits@ucs_mcuonly:

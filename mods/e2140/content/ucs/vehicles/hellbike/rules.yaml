@@ -2,7 +2,7 @@ ucs_vehicles_hellbike:
 	Inherits@1: ^UcsVehicle
 	Inherits@2: ^CoreArmedSelf
 	Tooltip:
-		Name: HB Bike
+		Name: actor-ucs-vehicles-hellbike.name
 	Valued:
 		Cost: 200
 	Buildable:
@@ -10,7 +10,7 @@ ucs_vehicles_hellbike:
 		Queue: Vehicle.UCS, Teleport.UCS
 		BuildDuration: 75
 		BuildPaletteOrder: 100
-		Description: Fast bike armed with grenade launcher.
+		Description: actor-ucs-vehicles-hellbike.description
 	Selectable:
 		Bounds: 656, 608, 0, 0
 	Health:
@@ -34,16 +34,16 @@ ucs_vehicles_hellbike:
 	SpawnActorOnDeath:
 		Actor: ucs_vehicles_hellbike_husk
 	Encyclopedia:
-		Category: UCS - Vehicles
+		Category: actor-encyclopedia-category-ucs-vehicles
 		Order: 8
 		Animation: DATABASE/BT08.FLC
-		Title: HellBike
-		Armor: Lightweight but fireproof
-		Armament: Napalm grenade launcher
-		Description: The HellBike, mainly used as a fast reconnaissance vehicle, is equipped with a napalm grenade launcher. It’s lightweight armor enables it to be used for lighting strikes on small enemy battle units, but not for lengthy firefights. It’s high speed and the DXC additive in the napalm grenades make it a killer of light and middleweight tanks.
+		Title: actor-ucs-vehicles-hellbike-encyclopedia.title
+		Armor: actor-ucs-vehicles-hellbike-encyclopedia.armor
+		Armament: actor-ucs-vehicles-hellbike-encyclopedia.armament
+		Description: actor-ucs-vehicles-hellbike-encyclopedia.description
 
 ucs_vehicles_hellbike_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskBurnsSmallFire
 	Tooltip:
-		Name: Husk (HB Bike)
+		Name: actor-ucs-vehicles-hellbike-husk-name

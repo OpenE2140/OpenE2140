@@ -1,7 +1,7 @@
 ucs_defenses_pb_cannon:
 	Inherits: ^CoreBuilding
 	Tooltip:
-		Name: PB Cannon
+		Name: actor-ucs-defenses-pb-cannon.name
 	Health:
 		HP: 500
 	Building:
@@ -31,13 +31,13 @@ ucs_defenses_pb_cannon:
 		IconPalette:
 		BeaconPosterPalette:
 		ChargeInterval: 8000
-		Name: Plasma Blast
-		Description: Fires a very strong plasma laser\nbeam at a target location.
-		SelectTargetTextNotification: Select target.
-		InsufficientPowerTextNotification: Insufficient power.
-		BeginChargeTextNotification: Plasma Blast preparing.
-		EndChargeTextNotification: Plasma Blast ready.
-		IncomingTextNotification: Plasma Blast launch detected.
+		Name: actor-ucs-defenses-pb-cannon.nukepower-name
+		Description: actor-ucs-defenses-pb-cannon.nukepower-description
+		SelectTargetTextNotification: notification-support-powers-select-target
+		InsufficientPowerTextNotification: notification-support-powers-insufficient-power
+		BeginChargeTextNotification: notification-pb-cannon-charging
+		EndChargeTextNotification: notification-pb-cannon-ready
+		IncomingTextNotification: notification-pb-cannon-launch-detected
 		MissileWeapon: ucs_defenses_pb_cannon
 		MissileImage: projectile
 		MissileUp: plasmablast_up
@@ -58,19 +58,19 @@ ucs_defenses_pb_cannon:
 	SupportPowerChargeBar:
 	WithSupportPowerActivationAnimation:
 	Encyclopedia:
-		Category: UCS - Buildings
+		Category: actor-encyclopedia-category-ucs-buildings
 		Order: 21
 		Animation: DATABASE/X21.FLC
-		Title: Plasma Blast
-		Armor: Protected from traditional weapons.
-		Armament: None
-		Resistance: Medium
-		Description: Plasma Blast is the latest UCS invention and currently the best mass destruction device in the world. A very strong plasma laser beam is fired, not to destroy but as a transport medium for large numbers of plasma bombs. Although the Plasma Blast can be fired as often as necessary, it does take a while for the generators to recharge.
+		Title: actor-ucs-defenses-pb-cannon-encyclopedia.title
+		Armor: actor-ucs-defenses-pb-cannon-encyclopedia.armor
+		Armament: actor-encyclopedia-armament-none
+		Resistance: actor-encyclopedia-resistance-medium
+		Description: actor-ucs-defenses-pb-cannon-encyclopedia.description
 
 ucs_mcu_pb_cannon:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile PB Cannon
+		Name: actor-ucs-mcu-pb-cannon.name
 	Transforms:
 		Offset: 0,0
 		IntoActor: ucs_defenses_pb_cannon
@@ -82,6 +82,6 @@ ucs_mcu_pb_cannon:
 		BuildDuration: 113
 		BuildPaletteOrder: 35
 		Prerequisites: PlasmaWeapons, ucs_buildings_pb_control
-		Description: Superweapon.\nFires large plasma blast bomb.
+		Description: actor-ucs-mcu-pb-cannon.description
 	WithTextDecoration:
 		Text: PB Cannon

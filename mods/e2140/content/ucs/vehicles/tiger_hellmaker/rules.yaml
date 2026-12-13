@@ -2,7 +2,7 @@ ucs_vehicles_tiger_hellmaker:
 	Inherits@1: ^UcsTurretedMech
 	Inherits@2: ^LeavesMechTracks
 	Tooltip:
-		Name: TIGER HellMaker
+		Name: actor-ucs-vehicles-tiger-hellmaker.name
 	Valued:
 		Cost: 500
 	Buildable:
@@ -11,7 +11,7 @@ ucs_vehicles_tiger_hellmaker:
 		BuildDuration: 88
 		BuildPaletteOrder: 50
 		Prerequisites: Engine
-		Description: Heavy mech armed with grenade launchers.
+		Description: actor-ucs-vehicles-tiger-hellmaker.description
 	Selectable:
 		Bounds: 960, 928, 0, 0
 	Health:
@@ -46,17 +46,17 @@ ucs_vehicles_tiger_hellmaker:
 	SpawnActorOnDeath:
 		Actor: ucs_vehicles_tiger_hellmaker_husk
 	Encyclopedia:
-		Category: UCS - Vehicles
+		Category: actor-encyclopedia-category-ucs-vehicles
 		Order: 5
 		Animation: DATABASE/BT05.FLC
-		Title: TIGER HellMaker
-		Armor: Heavy and bulletproof
-		Armament: Two napalm bomb firing devices
-		Description: The HellMaker is part of the second generation of TIGER-Series battle robots.\n\nThey have two devices for firing napalm-type bombs which can burn a complete army of small battle units to death within seconds. In combat with a light or middleweight Eurasian Dynasty tank, the DXC additive in the napalm will corrode and burn the tank’s armor.
+		Title: actor-ucs-vehicles-tiger-hellmaker-encyclopedia.title
+		Armor: actor-ucs-vehicles-tiger-hellmaker-encyclopedia.armor
+		Armament: actor-ucs-vehicles-tiger-hellmaker-encyclopedia.armament
+		Description: actor-ucs-vehicles-tiger-hellmaker-encyclopedia.description
 
 ucs_vehicles_tiger_hellmaker_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskThrowsTurretUCSMech
 	Inherits@3: ^HuskBurnsBigFire
 	Tooltip:
-		Name: Husk (TIGER HellMaker)
+		Name: actor-ucs-vehicles-tiger-hellmaker-husk-name

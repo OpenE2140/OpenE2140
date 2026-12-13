@@ -3,7 +3,7 @@ ucs_vehicles_raptor_ad:
 	Inherits@2: ^CoreArmedSelf
 	Inherits@3: ^LeavesRaptorTracks
 	Tooltip:
-		Name: RAPTOR AD
+		Name: actor-ucs-vehicles-raptor-ad.name
 	Valued:
 		Cost: 300
 	Buildable:
@@ -12,7 +12,7 @@ ucs_vehicles_raptor_ad:
 		BuildDuration: 75
 		BuildPaletteOrder: 30
 		Prerequisites: RocketEngine
-		Description: Mech armed with rocket launcher.\nCan target air units.
+		Description: actor-ucs-vehicles-raptor-ad.description
 	Selectable:
 		Bounds: 832, 928, 0, 0
 	Health:
@@ -52,19 +52,19 @@ ucs_vehicles_raptor_ad:
 	SpawnActorOnDeath:
 		Actor: ucs_vehicles_raptor_ad_husk
 	Encyclopedia:
-		Category: UCS - Vehicles
+		Category: actor-encyclopedia-category-ucs-vehicles
 		Order: 3
 		Animation: DATABASE/BT03.FLC
-		Title: RAPTOR AD
-		Armor: Medium
-		Armament: Launcher for small rockets
-		Description: The RAPTOR AD is a modified version of the fast and agile RAPTOR-unit.\n\nIt has two small rocket launchers. These can be reloaded fast. They are great for ground-to-air combat, effective against light and middleweight vehicles and can destroy structures.
+		Title: actor-ucs-vehicles-raptor-ad-encyclopedia.title
+		Armor: actor-encyclopedia-armor-medium
+		Armament: actor-ucs-vehicles-raptor-ad-encyclopedia.armament
+		Description: actor-ucs-vehicles-raptor-ad-encyclopedia.description
 
 ucs_vehicles_raptor_ad_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskBurnsSmallFire
 	Tooltip:
-		Name: Husk (RAPTOR AD)
+		Name: actor-ucs-vehicles-raptor-ad-husk-name
 	WithFacingSpriteBody@shadow:
 		Sequence: shadow
 		Name: shadow

@@ -2,7 +2,7 @@ ucs_aircrafts_hellwind:
 	Inherits@1: ^UcsAircraft
 	Inherits@2: ^CoreAttackAircraft
 	Tooltip:
-		Name: HELLWIND
+		Name: actor-ucs-aircrafts-hellwind.name
 	Valued:
 		Cost: 1000
 	Buildable:
@@ -11,7 +11,7 @@ ucs_aircrafts_hellwind:
 		BuildDuration: 100
 		BuildPaletteOrder: 20
 		Prerequisites: PlasmaBomb
-		Description: Heavy bomber armed with plasma bombs.
+		Description: actor-ucs-aircrafts-hellwind.description
 	Selectable:
 		Bounds: 1280, 1056, 0, 0
 	Health:
@@ -45,18 +45,18 @@ ucs_aircrafts_hellwind:
 		ResetOnFire: True
 		Count: 4
 	Encyclopedia:
-		Category: UCS - Aircraft
+		Category: actor-encyclopedia-category-ucs-aircraft
 		Order: 2
 		Animation: DATABASE/BT16.FLC
-		Title: HELLWIND - Anti-gravity Bomber
-		Armor: Heavy
-		Armament: Plasma bombs
-		Description: The HELLWIND is the latest generation of anti-gravity bombers. It is heavily armored and carries large quantities of plasma bombs. These are very effective and will destroy a small battle unit, a large tank or even a structure.\n\nThe HELLWIND always drops five bombs at a time.
+		Title: actor-ucs-aircrafts-hellwind-encyclopedia.title
+		Armor: actor-encyclopedia-armor-heavy
+		Armament: actor-ucs-aircrafts-hellwind-encyclopedia.armament
+		Description: actor-ucs-aircrafts-hellwind-encyclopedia.description
 
 ucs_aircrafts_hellwind_falling_husk:
 	Inherits: ^CoreAircraftFallingHusk
 	Tooltip:
-		Name: HELL WIND
+		Name: actor-ucs-aircrafts-hellwind-falling-husk-name
 	RevealsShroud:
 		Range: 3c896
 	RenderSprites:
@@ -66,4 +66,4 @@ ucs_aircrafts_hellwind_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskBurnsBigFire
 	Tooltip:
-		Name: Husk (HELLWIND)
+		Name: actor-ucs-aircrafts-hellwind-husk-name

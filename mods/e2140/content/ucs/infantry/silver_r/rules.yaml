@@ -2,7 +2,7 @@ ucs_infantry_silver_r:
 	Inherits@1: ^UcsInfantry
 	Inherits@2: ^CoreArmedSelfInfantry
 	Tooltip:
-		Name: SILVER R
+		Name: actor-ucs-infantry-silver-r.name
 	Valued:
 		Cost: 75
 	Buildable:
@@ -11,7 +11,7 @@ ucs_infantry_silver_r:
 		BuildDuration: 75
 		BuildPaletteOrder: 20
 		Prerequisites: RocketEngine
-		Description: Infantry armed with rocket launcher.\nCan target air units.\nCan capture enemy buildings.\nCan reinforce own buildings.
+		Description: actor-ucs-infantry-silver-r.description
 	Health:
 		HP: 28
 	RevealsShroud:
@@ -40,10 +40,10 @@ ucs_infantry_silver_r:
 	WithMuzzleOverlay@muzzle:
 		IgnoreOffset: True
 	Encyclopedia:
-		Category: UCS - Infantry
+		Category: actor-encyclopedia-category-ucs-infantry
 		Order: 2
 		Animation: DATABASE/S02.FLC
-		Title: SILVER R
-		Armor: Lightweight
-		Armament: Rocket launcher
-		Description: The SILVER R and the SILVER ONE are similarly constructed, the only difference being in their weaponry. SILVER R has a rocket launcher instead of a machine gun. This makes it efficient at destroying static targets and light or middleweight vehicles. The SILVER R can fire smaller rockets in the event of an air-raid. Being is so small and zippy, it is ideal for doing battle with ED helicopters.
+		Title: actor-ucs-infantry-silver-r-encyclopedia.title
+		Armor: actor-ucs-infantry-silver-r-encyclopedia.armor
+		Armament: actor-ucs-infantry-silver-r-encyclopedia.armament
+		Description: actor-ucs-infantry-silver-r-encyclopedia.description

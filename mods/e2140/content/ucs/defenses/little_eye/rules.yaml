@@ -1,7 +1,7 @@
 ucs_defenses_little_eye:
 	Inherits: ^CoreTower
 	Tooltip:
-		Name: Little Eye
+		Name: actor-ucs-defenses-little-eye-name
 	Health:
 		HP: 150
 	Building:
@@ -30,19 +30,19 @@ ucs_defenses_little_eye:
 		MuzzleSequence: muzzle
 	WithMuzzleOverlay@muzzle:
 	Encyclopedia:
-		Category: UCS - Buildings
+		Category: actor-encyclopedia-category-ucs-buildings
 		Order: 22
 		Animation: DATABASE/X22.FLC
-		Title: Little Eye - Small Defense Tower
-		Armor: Protected from traditional weapons
-		Armament: Heavyweight machine gun or lightweight rocket launcher
-		Resistance: Medium
-		Description: This tower is a must when you create an effective defense line. The tower is built with an integrated heavyweight machine gun; this enables an immediate and hard hitting response should any small battle units or lightweight vehicles try to attack during construction. To offer any defense from middle and heavyweight vehicles, the tower must be rearmed with a rocket launcher. Alternatively a larger tower, the Big Eye, could be built.
+		Title: actor-ucs-defenses-little-eye-encyclopedia.title
+		Armor: actor-ucs-defenses-little-eye-encyclopedia.armor
+		Armament: actor-ucs-defenses-little-eye-encyclopedia.armament
+		Resistance: actor-encyclopedia-resistance-medium
+		Description: actor-ucs-defenses-little-eye-encyclopedia.description
 
 ucs_mcu_little_eye:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Little Eye
+		Name: actor-ucs-mcu-little-eye.name
 	Transforms:
 		Offset: 0,0
 		IntoActor: ucs_defenses_little_eye
@@ -54,6 +54,6 @@ ucs_mcu_little_eye:
 		BuildDuration: 75
 		BuildPaletteOrder: 10
 		Prerequisites: PlasmaFusion, ucs_buildings_robot_factory
-		Description: Basic defense.\nArmed with machine gun.
+		Description: actor-ucs-mcu-little-eye.description
 	WithTextDecoration:
 		Text: Little Eye

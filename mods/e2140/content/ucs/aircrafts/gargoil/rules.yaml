@@ -2,7 +2,7 @@ ucs_aircrafts_gargoil:
 	Inherits@1: ^UcsAircraft
 	Inherits@2: ^CoreAttackAircraft
 	Tooltip:
-		Name: GARGOIL
+		Name: actor-ucs-aircrafts-gargoil.name
 	Valued:
 		Cost: 600
 	Buildable:
@@ -11,7 +11,7 @@ ucs_aircrafts_gargoil:
 		BuildDuration: 75
 		BuildPaletteOrder: 10
 		Prerequisites: Flying
-		Description: Aircraft armed with machine gun.
+		Description: actor-ucs-aircrafts-gargoil.description
 	Selectable:
 		Bounds: 960, 688, 0, 0
 	Health:
@@ -42,18 +42,18 @@ ucs_aircrafts_gargoil:
 		Actor: ucs_aircrafts_gargoil_husk
 		RequiresCondition: !airborne
 	Encyclopedia:
-		Category: UCS - Aircraft
+		Category: actor-encyclopedia-category-ucs-aircraft
 		Order: 1
 		Animation: DATABASE/BT15.FLC
-		Title: GARGOIL - lightly armed anti-gravity flier
-		Armor: Medium
-		Armament: Two double barreled 22mm guns
-		Description: The GARGOIL is proof of the UCS's superiority in anti-gravity technology. It is faster and zippier than a helicopter.\n\nIts two double barreled machine guns are ideal for attacking small battle units and lightweight vehicles.\n\nThe GARGOIL is often used for reconnaissance missions.
+		Title: actor-ucs-aircrafts-gargoil-encyclopedia.title
+		Armor: actor-encyclopedia-armor-medium
+		Armament: actor-ucs-aircrafts-gargoil-encyclopedia.armament
+		Description: actor-ucs-aircrafts-gargoil-encyclopedia.description
 
 ucs_aircrafts_gargoil_falling_husk:
 	Inherits: ^CoreAircraftFallingHusk
 	Tooltip:
-		Name: STORM
+		Name: actor-ucs-aircrafts-gargoil-falling-husk-name
 	RevealsShroud:
 		Range: 5c896
 	RenderSprites:
@@ -63,4 +63,4 @@ ucs_aircrafts_gargoil_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskBurnsSmallFire
 	Tooltip:
-		Name: Husk (GARGOIL)
+		Name: actor-ucs-aircrafts-gargoil-husk-name

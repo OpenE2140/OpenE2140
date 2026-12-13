@@ -1,7 +1,7 @@
 ucs_buildings_prod_center:
 	Inherits: ^CoreElevatorFactory
 	Tooltip:
-		Name: Prod. Center
+		Name: actor-ucs-buildings-prod-center-name
 	Health:
 		HP: 1000
 	WithIdleOverlay@Powered:
@@ -83,14 +83,14 @@ ucs_buildings_prod_center:
 		ExitCell: 2,1
 		Facing: 896
 	Encyclopedia:
-		Category: UCS - Buildings
+		Category: actor-encyclopedia-category-ucs-buildings
 		Order: 1
 		Animation: DATABASE/X17.FLC
-		Title: UCS Production Center
-		Armor: Resistant to conventional weapons
-		Armament: None
-		Resistance: High
-		Description: The Production Center is the main building of a UCS base. This is where MCU construction vehicles are built. They are used to build all other structures. BANTHA heavy goods transporters are built here too.\n\nWhen you reach the required technology level, you can start building the anti-gravity transporter HEAVY LIFTER here. You can then use it to transport resource containers faster and more efficiently.
+		Title: actor-ucs-buildings-prod-center-encyclopedia.title
+		Armor: actor-ucs-buildings-prod-center-encyclopedia.armor
+		Armament: actor-encyclopedia-armament-none
+		Resistance: actor-encyclopedia-resistance-high
+		Description: actor-ucs-buildings-prod-center-encyclopedia.description
 
 	# Enable cash cheat for cheating AI bot.
 	Inherits@AI: ^AICashCheat
@@ -98,7 +98,7 @@ ucs_buildings_prod_center:
 ucs_mcu_prod_center:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Production Center
+		Name: actor-ucs-mcu-prod-center.name
 	Transforms:
 		IntoActor: ucs_buildings_prod_center
 	Valued:
@@ -109,7 +109,7 @@ ucs_mcu_prod_center:
 		BuildDuration: 163
 		BuildPaletteOrder: 40
 		Prerequisites: NuclearEngine
-		Description: The main headquarters.\nAllows production of MCUs and utility units.
+		Description: actor-ucs-mcu-prod-center.description
 	BaseBuilding:
 	WithTextDecoration:
 		Text: Prod. Center

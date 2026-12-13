@@ -3,7 +3,7 @@ ucs_vehicles_raptor_es:
 	Inherits@2: ^CoreArmedSelf
 	Inherits@3: ^LeavesRaptorTracks
 	Tooltip:
-		Name: RAPTOR ES
+		Name: actor-ucs-vehicles-raptor-es.name
 	Valued:
 		Cost: 250
 	Buildable:
@@ -12,7 +12,7 @@ ucs_vehicles_raptor_es:
 		BuildDuration: 75
 		BuildPaletteOrder: 20
 		Prerequisites: Engine
-		Description: Mech armed with machine gun.
+		Description: actor-ucs-vehicles-raptor-es.description
 	Selectable:
 		Bounds: 832, 928, 0, 0
 	Health:
@@ -50,19 +50,19 @@ ucs_vehicles_raptor_es:
 	SpawnActorOnDeath:
 		Actor: ucs_vehicles_raptor_es_husk
 	Encyclopedia:
-		Category: UCS - Vehicles
+		Category: actor-encyclopedia-category-ucs-vehicles
 		Order: 2
 		Animation: DATABASE/BT02.FLC
-		Title: RAPTOR ES
-		Armor: Medium
-		Armament: Two 1" machine guns
-		Description: This fast and agile battle robot is ideally suited for close combat and for accompanying the heavily armored TIGER-type destruction machines.\n\nIts two 1" light machine guns, with uranium coated barrels, and its new generation protective armor, an alloy of different elements, give it an advantage which lightly armored vehicles and small battle units will find hard to beat in close combat.
+		Title: actor-ucs-vehicles-raptor-es-encyclopedia.title
+		Armor: actor-encyclopedia-armor-medium
+		Armament: actor-ucs-vehicles-raptor-es-encyclopedia.armament
+		Description: actor-ucs-vehicles-raptor-es-encyclopedia.description
 
 ucs_vehicles_raptor_es_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskBurnsSmallFire
 	Tooltip:
-		Name: Husk (RAPTOR ES)
+		Name: actor-ucs-vehicles-raptor-es-husk-name
 	WithFacingSpriteBody@shadow:
 		Sequence: shadow
 		Name: shadow

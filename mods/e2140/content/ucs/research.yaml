@@ -1,37 +1,37 @@
 Player:
 	Researchable@PlasmaFusion:
 		Id: PlasmaFusion
-		Name: Plasma Fusion
+		Name: research-plasmafusion-name
 		Duration: 400
 		Level: 1
 		Factions: ucs
 	Researchable@PlasmaCannon:
 		Id: PlasmaCannon
-		Name: Plasma Cannon
+		Name: research-plasmacannon-name
 		Duration: 1000
 		Level: 2
 		Factions: ucs
 	Researchable@LightPlasmaCannon:
 		Id: LightPlasmaCannon
-		Name: Light Plasma Cannon
+		Name: research-lightplasmacannon-name
 		Duration: 1000
 		Level: 2
 		Factions: ucs
 	Researchable@Teleportation:
 		Id: Teleportation
-		Name: Teleportation
+		Name: research-teleportation-name
 		Duration: 500
 		Level: 4
 		Factions: ucs
 	Researchable@PlasmaBomb:
 		Id: PlasmaBomb
-		Name: Plasma Bomb
+		Name: research-plasmabomb-name
 		Duration: 1000
 		Level: 4
 		Factions: ucs
 	Researchable@PlasmaWeapons:
 		Id: PlasmaWeapons
-		Name: Plasma Weapons
+		Name: research-plasmaweapons-name
 		Duration: 20000
 		Level: 5
 		Factions: ucs

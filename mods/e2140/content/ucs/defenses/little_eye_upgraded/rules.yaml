@@ -1,7 +1,7 @@
 ucs_defenses_little_eye_upgraded:
 	Inherits: ^CoreTower
 	Tooltip:
-		Name: Little Eye Upgr.
+		Name: actor-ucs-defenses-little-eye-upgraded-name
 	Health:
 		HP: 150
 	Building:
@@ -36,7 +36,7 @@ ucs_defenses_little_eye_upgraded:
 ucs_mcu_little_eye_upgraded:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Little Eye Upgr.
+		Name: actor-ucs-mcu-little-eye-upgraded.name
 	Transforms:
 		Offset: 0,0
 		IntoActor: ucs_defenses_little_eye_upgraded
@@ -48,6 +48,6 @@ ucs_mcu_little_eye_upgraded:
 		BuildDuration: 75
 		BuildPaletteOrder: 15
 		Prerequisites: RocketEngine, ucs_buildings_robot_factory
-		Description: Basic defense.\nArmed with rocket launcher.\nCan target air units.
+		Description: actor-ucs-mcu-little-eye-upgraded.description
 	WithTextDecoration:
 		Text: Little Eye Upgr.

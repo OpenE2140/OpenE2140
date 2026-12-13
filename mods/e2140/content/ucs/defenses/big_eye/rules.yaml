@@ -1,7 +1,7 @@
 ucs_defenses_big_eye:
 	Inherits: ^CoreTower
 	Tooltip:
-		Name: Big Eye
+		Name: actor-ucs-defenses-big-eye-name
 	Health:
 		HP: 300
 	Building:
@@ -33,19 +33,19 @@ ucs_defenses_big_eye:
 		LocalOffset: 200,100,100,200,-100,100,200,0,100
 		MuzzlePalette:
 	Encyclopedia:
-		Category: UCS - Buildings
+		Category: actor-encyclopedia-category-ucs-buildings
 		Order: 23
 		Animation: DATABASE/X23.FLC
-		Title: Big Eye - Large Defense Tower
-		Armor: Protected from traditional weapons, lightweight rockets and fire.
-		Armament: Heavyweight rocket launcher or plasma gun.
-		Resistance: High
-		Description: The Big Eye Defense Tower is almost 18 feet tall and has a launcher holding three heavyweight rockets. For added defense you can rearm the tower with a large, quick-fire Plasma Cannon.\n\nThe Big Eye Defense Tower is hard to destroy, and from 18 ft. can identify allied units more easily.
+		Title: actor-ucs-defenses-big-eye-encyclopedia.title
+		Armor: actor-ucs-defenses-big-eye-encyclopedia.armor
+		Armament: actor-ucs-defenses-big-eye-encyclopedia.armament
+		Resistance: actor-encyclopedia-resistance-high
+		Description: actor-ucs-defenses-big-eye-encyclopedia.description
 
 ucs_mcu_big_eye:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Big Eye
+		Name: actor-ucs-mcu-big-eye.name
 	Transforms:
 		Offset: 0,0
 		IntoActor: ucs_defenses_big_eye
@@ -57,6 +57,6 @@ ucs_mcu_big_eye:
 		BuildDuration: 75
 		BuildPaletteOrder: 20
 		Prerequisites: HeavyRockets, ucs_buildings_heavy_tech
-		Description: Advanced defense.\nArmed with heavy rocket launcher.\nCan target air units.
+		Description: actor-ucs-mcu-big-eye.description
 	WithTextDecoration:
 		Text: Big Eye

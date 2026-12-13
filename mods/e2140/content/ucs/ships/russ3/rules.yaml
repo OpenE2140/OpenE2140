@@ -3,7 +3,7 @@ ucs_ships_russ3:
 	Inherits@2: ^CoreArmedSelf
 	Inherits@3: ^SilhouetteShadowCloak
 	Tooltip:
-		Name: RUSS 3
+		Name: actor-ucs-ships-russ3.name
 	Valued:
 		Cost: 500
 	Buildable:
@@ -12,7 +12,7 @@ ucs_ships_russ3:
 		BuildDuration: 125
 		BuildPaletteOrder: 10
 		Prerequisites: Engine
-		Description: Submarine armed with torpedo launcher.\nCan only target naval units.
+		Description: actor-ucs-ships-russ3.description
 	Selectable:
 		Bounds: 1344, 976, 0, 0
 	Health:
@@ -48,16 +48,16 @@ ucs_ships_russ3:
 	LeavesTrails:
 		RequiresCondition: !cloaked
 	Encyclopedia:
-		Category: UCS - Ships
+		Category: actor-encyclopedia-category-ucs-ships
 		Order: 2
 		Animation: DATABASE/BT13.FLC
-		Title: RUSS III - Submarine
-		Armor: Medium
-		Armament: Torpedo launcher
-		Description: The RUSS III is the latest model of the reliable RUSS-series. These small, fast submarines have been used for various tasks for decades. The RUSS III is the latest version, fitted with a high-performance, low-noise motor. But what makes this submarine so special is its stealth device which makes it invisible to enemy airplanes and helicopters, even when it’s just beneath the water’s surface.\n\nIt’s conventional torpedo launcher, is enough to destroy any target moving on the water.\n\nThe RUSS III can only be seen by the enemy when it fires its torpedoes.
+		Title: actor-ucs-ships-russ3-encyclopedia.title
+		Armor: actor-encyclopedia-armor-medium
+		Armament: actor-ucs-ships-russ3-encyclopedia.armament
+		Description: actor-ucs-ships-russ3-encyclopedia.description
 
 ucs_ships_russ3_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskBurnsSmallFire
 	Tooltip:
-		Name: Husk (RUSS 3)
+		Name: actor-ucs-ships-russ3-husk-name

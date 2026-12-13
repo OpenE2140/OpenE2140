@@ -2,7 +2,7 @@ ucs_vehicles_shadow:
 	Inherits@1: ^UcsVehicle
 	Inherits@2: ^LeavesMedium2Tracks
 	Tooltip:
-		Name: SHADOW
+		Name: actor-ucs-vehicles-shadow.name
 	Valued:
 		Cost: 2100
 	Buildable:
@@ -11,7 +11,7 @@ ucs_vehicles_shadow:
 		BuildDuration: 150
 		BuildPaletteOrder: 120
 		Prerequisites: Teleportation
-		Description: Camouflages allied units.
+		Description: actor-ucs-vehicles-shadow.description
 	Selectable:
 		Bounds: 960, 864, 0, 0
 	Health:
@@ -31,16 +31,16 @@ ucs_vehicles_shadow:
 	UpdatesPlayerStatistics:
 		AddToArmyValue: false
 	Encyclopedia:
-		Category: UCS - Vehicles
+		Category: actor-encyclopedia-category-ucs-vehicles
 		Order: 11
 		Animation: DATABASE/BT11.FLC
-		Title: SHADOW - "The Camouflage Hood"
-		Armor: Middleweight
-		Armament: None
-		Description: The SHADOW is a tracked vehicle with a difference - it has stealth camouflaging. For decades the UCS have been researching vehicle invisibility. SHADOW is the result of that research - an improved and fully functional version of the prototype.\n\nThe new SHADOW's system can camouflage, for example, a middle sized army for any length of time.
+		Title: actor-ucs-vehicles-shadow-encyclopedia.title
+		Armor: actor-ucs-vehicles-shadow-encyclopedia.armor
+		Armament: actor-encyclopedia-armament-none
+		Description: actor-ucs-vehicles-shadow-encyclopedia.description
 
 ucs_vehicles_shadow_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskBurnsSmallFire
 	Tooltip:
-		Name: Husk (SHADOW)
+		Name: actor-ucs-vehicles-shadow-husk-name

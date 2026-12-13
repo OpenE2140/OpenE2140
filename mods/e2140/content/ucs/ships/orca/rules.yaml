@@ -3,7 +3,7 @@ ucs_ships_orca:
 	Inherits@2: ^CoreArmedSelf
 	Inherits@3: ^SilhouetteShadowCloak
 	Tooltip:
-		Name: ORCA
+		Name: actor-ucs-ships-orca.name
 	Valued:
 		Cost: 2000
 	Buildable:
@@ -12,7 +12,7 @@ ucs_ships_orca:
 		BuildDuration: 175
 		BuildPaletteOrder: 30
 		Prerequisites: HeavyRockets
-		Description: Submarine armed with heavy and light\nrocket launchers.\nCan target air units.
+		Description: actor-ucs-ships-orca.description
 	Selectable:
 		Bounds: 1344, 976, 0, 0
 	Health:
@@ -51,16 +51,16 @@ ucs_ships_orca:
 	LeavesTrails:
 		RequiresCondition: !cloaked
 	Encyclopedia:
-		Category: UCS - Ships
+		Category: actor-encyclopedia-category-ucs-ships
 		Order: 3
 		Animation: content/ucs/ships/orca/orca_wireframe.png
-		Title: ORCA - Submarine
-		Armor: Medium
-		Armament: Two heavy surface-to-surface rocket firing bays and two air-to-air missile launchers.
-		Description: Equipped with heavy rocket launch bays and light air-to-air missile launchers, the ORCA is the mainline shore-bombardment platform. RUSS 3 submarines were effective in their role as main naval combat units against ED vessels. However, once enemy presence was removed at sea, the UCS arsenal did not have any proper way to exploit weaknesses in heavily defended shore lines. That is where the oceanic ranged covert attack vessels, also known as ORCAs, entered the picture. \n\nORCA submarines were nuclear class submarines that roamed the oceans from an immemorial times, always ready to fire their strategic payload. Fully automated, some of these underwater hulks were recalled to manufacturing facilities to be refit in order to serve the ever-changing battlefield of the century.
+		Title: actor-ucs-ships-orca-encyclopedia.title
+		Armor: actor-encyclopedia-armor-medium
+		Armament: actor-ucs-ships-orca-encyclopedia.armament
+		Description: actor-ucs-ships-orca-encyclopedia.description
 
 ucs_ships_orca_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskBurnsSmallFire
 	Tooltip:
-		Name: Husk (ORCA)
+		Name: actor-ucs-ships-orca-husk-name

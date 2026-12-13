@@ -1,7 +1,7 @@
 ucs_buildings_robot_factory:
 	Inherits: ^CoreDoorFactory
 	Tooltip:
-		Name: Robot Factory
+		Name: actor-ucs-buildings-robot-factory-name
 	Health:
 		HP: 700
 	Building:
@@ -53,19 +53,19 @@ ucs_buildings_robot_factory:
 		ExitCell: 1,2
 		Facing: 650
 	Encyclopedia:
-		Category: UCS - Buildings
+		Category: actor-encyclopedia-category-ucs-buildings
 		Order: 2
 		Animation: DATABASE/X18.FLC
-		Title: Light Robot Factory
-		Armor: Protected from traditional weapons
-		Armament: None
-		Resistance: Medium
-		Description: Small battle units of the SILVER type are produced in this building. The whole production process happens underground. The completed robots are then brought to the surface. This underground construction makes the light-robot factory more attack proof than a building on the surface would be.
+		Title: actor-ucs-buildings-robot-factory-encyclopedia.title
+		Armor: actor-ucs-buildings-robot-factory-encyclopedia.armor
+		Armament: actor-encyclopedia-armament-none
+		Resistance: actor-encyclopedia-resistance-medium
+		Description: actor-ucs-buildings-robot-factory-encyclopedia.description
 
 ucs_mcu_robot_factory:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Robot Factory
+		Name: actor-ucs-mcu-robot-factory.name
 	Transforms:
 		IntoActor: ucs_buildings_robot_factory
 	Valued:
@@ -76,6 +76,6 @@ ucs_mcu_robot_factory:
 		BuildDuration: 100
 		BuildPaletteOrder: 20
 		Prerequisites: anypower
-		Description: Allows production of infantry.
+		Description: actor-ucs-mcu-robot-factory.description
 	WithTextDecoration:
 		Text: Robot Factory
