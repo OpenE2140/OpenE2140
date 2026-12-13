@@ -3,7 +3,7 @@ ed_vehicles_mt201l:
 	Inherits@2: ^CoreVehicleTurret
 	Inherits@3: ^LeavesMediumTracks
 	Tooltip:
-		Name: MT 201L
+		Name: actor-ed-vehicles-mt201l.name
 	Valued:
 		Cost: 800
 	Buildable:
@@ -12,7 +12,7 @@ ed_vehicles_mt201l:
 		BuildDuration: 75
 		BuildPaletteOrder: 40
 		Prerequisites: LightLaser
-		Description: Medium tank armed with laser cannon.
+		Description: actor-ed-vehicles-mt201l.description
 	Selectable:
 		Bounds: 896, 640, 0, 0
 	Health:
@@ -33,17 +33,17 @@ ed_vehicles_mt201l:
 	SpawnActorOnDeath:
 		Actor: ed_vehicles_mt201l_husk
 	Encyclopedia:
-		Category: ED - Vehicles
+		Category: actor-encyclopedia-category-ed-vehicles
 		Order: 4
 		Animation: DATABASE/PM04.FLC
-		Title: MT 201L - Middle-sized Tank
-		Armor: Heavy
-		Armament: Laser-gun
-		Description: The MT 201L, being based on the MT 200, is also a middleweight tank, but is fitted with a laser cannon which is ideal for quickly destroying the enemy's lightweight vehicles. The armor-plating is an improvement on the original version, making it pretty strong. This is a defense plus while the laser cannon generator is reloading. But it's still advisable to have the protection of other units. The laser cannon is effective at close range, making it a good defense weapon if enemy SILVER units launch an attack. You can use this tank to run over and crush enemy units.
+		Title: actor-ed-vehicles-mt201l-encyclopedia.title
+		Armor: actor-encyclopedia-armor-heavy
+		Armament: actor-ed-vehicles-mt201l-encyclopedia.armament
+		Description: actor-ed-vehicles-mt201l-encyclopedia.description
 
 ed_vehicles_mt201l_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskThrowsTurret
 	Inherits@3: ^HuskBurnsSmallFire
 	Tooltip:
-		Name: Husk (MT 201L)
+		Name: actor-ed-vehicles-mt201l-husk-name

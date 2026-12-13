@@ -3,7 +3,7 @@ ed_vehicles_miner:
 	Inherits@2: ^CoreVehicleTurret
 	Inherits@3: ^LeavesMediumTracks
 	Tooltip:
-		Name: MINER
+		Name: actor-ed-vehicles-miner.name
 	Valued:
 		Cost: 700
 	Buildable:
@@ -12,7 +12,7 @@ ed_vehicles_miner:
 		BuildDuration: 75
 		BuildPaletteOrder: 110
 		Prerequisites: AiMine
-		Description: Vehicle armed with machine gun.\nLays mines.\nDetects enemy mines.\nPlaces walls.
+		Description: actor-ed-vehicles-miner.description
 	Selectable:
 		Bounds: 1008, 832, 0, 0
 	Health:
@@ -92,17 +92,17 @@ ed_vehicles_miner:
 	SpawnActorOnDeath:
 		Actor: ed_vehicles_miner_husk
 	Encyclopedia:
-		Category: ED - Vehicles
+		Category: actor-encyclopedia-category-ed-vehicles
 		Order: 11
 		Animation: DATABASE/PM11.FLC
-		Title: Miner
-		Armor: Middleweight
-		Armament: Large machine gun
-		Description: The miner is a heavyweight, multifunctional vehicle used mainly for laying mines in enemy territory, making these areas impassable. It can defuse enemy mines and erect border fences, etc. Its medium weight armor-plating and large machine gun make it a battlefield unit.
+		Title: actor-ed-vehicles-miner-encyclopedia.title
+		Armor: actor-ed-vehicles-miner-encyclopedia.armor
+		Armament: actor-ed-vehicles-miner-encyclopedia.armament
+		Description: actor-ed-vehicles-miner-encyclopedia.description
 
 ed_vehicles_miner_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskThrowsTurret
 	Inherits@3: ^HuskBurnsSmallFire
 	Tooltip:
-		Name: Husk (MINER)
+		Name: actor-ed-vehicles-miner-husk-name

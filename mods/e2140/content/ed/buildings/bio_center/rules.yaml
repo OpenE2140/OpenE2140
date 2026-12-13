@@ -1,7 +1,7 @@
 ed_buildings_bio_center:
 	Inherits: ^CoreDoorFactory
 	Tooltip:
-		Name: Bio-Center
+		Name: actor-ed-buildings-bio-center-name
 	Health:
 		HP: 700
 	Building:
@@ -52,19 +52,19 @@ ed_buildings_bio_center:
 		ExitCell: 1,2
 		Facing: 650
 	Encyclopedia:
-		Category: ED - Buildings
+		Category: actor-encyclopedia-category-ed-buildings
 		Order: 2
 		Animation: DATABASE/X10.FLC
-		Title: Bionic Production Center (Bio-Center)
-		Armor: None
-		Armament: None
-		Resistance: Medium
-		Description: The BIO CENTER contains the production lines for A-series androids. Bionic research and clone technology improvements take place here too. The high sophistication of the technology in the bio center, makes it a prime target for the enemy. All production takes place above ground.
+		Title: actor-ed-buildings-bio-center-encyclopedia.title
+		Armor: actor-ed-buildings-bio-center-encyclopedia.armor
+		Armament: actor-encyclopedia-armament-none
+		Resistance: actor-encyclopedia-resistance-medium
+		Description: actor-ed-buildings-bio-center-encyclopedia.description
 
 ed_mcu_bio_center:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Bio-Center
+		Name: actor-ed-mcu-bio-center.name
 	Transforms:
 		IntoActor: ed_buildings_bio_center
 	Valued:
@@ -75,6 +75,6 @@ ed_mcu_bio_center:
 		BuildDuration: 100
 		BuildPaletteOrder: 20
 		Prerequisites: anypower
-		Description: Allows production of infantry.
+		Description: actor-ed-mcu-bio-center.description
 	WithTextDecoration:
 		Text: Bio-Center

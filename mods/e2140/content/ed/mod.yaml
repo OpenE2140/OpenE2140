@@ -113,3 +113,42 @@ Weapons:
 	e2140|content/ed/defenses/heavy_defense_tower/weapons.yaml
 	e2140|content/ed/defenses/heavy_defense_tower_upgraded/weapons.yaml
 	e2140|content/ed/defenses/silo/weapons.yaml
+
+FluentMessages:
+	e2140|content/ed/fluent/rules.ftl
+	e2140|content/ed/aircrafts/hat/strings.ftl
+	e2140|content/ed/aircrafts/nemezis/strings.ftl
+	e2140|content/ed/aircrafts/storm/strings.ftl
+	e2140|content/ed/aircrafts/thunder/strings.ftl
+	e2140|content/ed/aircrafts/vtol/strings.ftl
+	e2140|content/ed/buildings/bcc/strings.ftl
+	e2140|content/ed/buildings/bio_center/strings.ftl
+	e2140|content/ed/buildings/constr_center/strings.ftl
+	e2140|content/ed/buildings/tech_house/strings.ftl
+	e2140|content/ed/defenses/an_center/strings.ftl
+	e2140|content/ed/defenses/defense_tower_upgraded/strings.ftl
+	e2140|content/ed/defenses/defense_tower/strings.ftl
+	e2140|content/ed/defenses/heavy_defense_tower_upgraded/strings.ftl
+	e2140|content/ed/defenses/heavy_defense_tower/strings.ftl
+	e2140|content/ed/defenses/pillbox/strings.ftl
+	e2140|content/ed/defenses/silo/strings.ftl
+	e2140|content/ed/infantry/a01/strings.ftl
+	e2140|content/ed/infantry/a02/strings.ftl
+	e2140|content/ed/infantry/a03/strings.ftl
+	e2140|content/ed/infantry/a04/strings.ftl
+	e2140|content/ed/ships/kt30/strings.ftl
+	e2140|content/ed/ships/shark/strings.ftl
+	e2140|content/ed/ships/wtrn/strings.ftl
+	e2140|content/ed/vehicles/bio/strings.ftl
+	e2140|content/ed/vehicles/btti/strings.ftl
+	e2140|content/ed/vehicles/ht30lr/strings.ftl
+	e2140|content/ed/vehicles/ht33r/strings.ftl
+	e2140|content/ed/vehicles/ht34j/strings.ftl
+	e2140|content/ed/vehicles/miner/strings.ftl
+	e2140|content/ed/vehicles/mt200/strings.ftl
+	e2140|content/ed/vehicles/mt201l/strings.ftl
+	e2140|content/ed/vehicles/screamer/strings.ftl
+	e2140|content/ed/vehicles/st01b/strings.ftl
+	e2140|content/ed/vehicles/st02/strings.ftl
+	e2140|content/ed/vehicles/tur/strings.ftl
+	e2140|content/ed/vehicles/warhammer/strings.ftl

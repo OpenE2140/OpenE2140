@@ -3,7 +3,7 @@ ed_vehicles_st01b:
 	Inherits@2: ^CoreVehicleTurret
 	Inherits@3: ^LeavesSmallTracks
 	Tooltip:
-		Name: ST 01B
+		Name: actor-ed-vehicles-st01b.name
 	Valued:
 		Cost: 300
 	Buildable:
@@ -12,7 +12,7 @@ ed_vehicles_st01b:
 		BuildDuration: 75
 		BuildPaletteOrder: 10
 		Prerequisites: Engine
-		Description: Light tank armed with cannon.
+		Description: actor-ed-vehicles-st01b.description
 	Selectable:
 		Bounds: 768, 544, 0, 0
 	Health:
@@ -46,17 +46,17 @@ ed_vehicles_st01b:
 	SpawnActorOnDeath:
 		Actor: ed_vehicles_st01b_husk
 	Encyclopedia:
-		Category: ED - Vehicles
+		Category: actor-encyclopedia-category-ed-vehicles
 		Order: 1
 		Animation: DATABASE/PM01.FLC
-		Title: ST 01B - Small Tank
-		Armor: Light
-		Armament: Small cannon
-		Description: The ST 01B is a small tank which is ideal for destroying unarmed and lightly armed enemy vehicles. Due to its limited ability to aim, it is not designed for doing battle with fast moving targets such as enemy SILVER units. In this case it should be escorted by A-series androids. A further weakness of the ST 01B is its lightweight armor, which is easily burned by the DXC-additive in the napalm bombs used by the enemy HELL units. The on-board electronics` main priority is to pull out of such a situation.
+		Title: actor-ed-vehicles-st01b-encyclopedia.title
+		Armor: actor-encyclopedia-armor-light
+		Armament: actor-ed-vehicles-st01b-encyclopedia.armament
+		Description: actor-ed-vehicles-st01b-encyclopedia.description
 
 ed_vehicles_st01b_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskThrowsTurret
 	Inherits@3: ^HuskBurnsSmallFire
 	Tooltip:
-		Name: Husk (ST 01B)
+		Name: actor-ed-vehicles-st01b-husk-name

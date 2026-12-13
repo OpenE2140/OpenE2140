@@ -1,7 +1,7 @@
 ed_vehicles_bio:
 	Inherits: ^EdVehicle
 	Tooltip:
-		Name: BIO
+		Name: actor-ed-vehicles-bio.name
 	Valued:
 		Cost: 1000
 	Buildable:
@@ -10,7 +10,7 @@ ed_vehicles_bio:
 		BuildDuration: 75
 		BuildPaletteOrder: 90
 		Prerequisites: HighMedicine
-		Description: Infantry transporter.\nHeals infantry units.\nUnarmed.
+		Description: actor-ed-vehicles-bio.description
 	Selectable:
 		Bounds: 896, 640, 0, 0
 	Health:
@@ -47,16 +47,16 @@ ed_vehicles_bio:
 	UpdatesPlayerStatistics:
 		AddToArmyValue: false
 	Encyclopedia:
-		Category: ED - Vehicles
+		Category: actor-encyclopedia-category-ed-vehicles
 		Order: 9
 		Animation: DATABASE/PM09.FLC
-		Title: BIO - Regeneration vehicle
-		Armor: Light
-		Armament: None
-		Description: The BIO, like the TUR, is an unarmed and fast vehicle that was originally used as a civil vehicle and has been adapted for battle. It’s fitted out with complete regeneration devices for A-series androids. It can repair two androids at a time.\n\nSince the BIO only has lightweight armor-plating, it should not be used anywhere near a battlefield. It is also an easy target for fast reconnaissance vehicles. Since the androids being repaired are connected to the regeneration device, they cannot be evacuated should the vehicle be destroyed and will also be lost.
+		Title: actor-ed-vehicles-bio-encyclopedia.title
+		Armor: actor-encyclopedia-armor-light
+		Armament: actor-encyclopedia-armament-none
+		Description: actor-ed-vehicles-bio-encyclopedia.description
 
 ed_vehicles_bio_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskBurnsSmallFire
 	Tooltip:
-		Name: Husk (BIO)
+		Name: actor-ed-vehicles-bio-husk-name

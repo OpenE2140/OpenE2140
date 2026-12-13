@@ -2,7 +2,7 @@ ed_aircrafts_thunder:
 	Inherits@1: ^EdAircraft
 	Inherits@2: ^CoreAttackAircraft
 	Tooltip:
-		Name: THUNDER
+		Name: actor-ed-aircrafts-thunder.name
 	Valued:
 		Cost: 700
 	Buildable:
@@ -11,7 +11,7 @@ ed_aircrafts_thunder:
 		BuildDuration: 75
 		BuildPaletteOrder: 10
 		Prerequisites: Flying
-		Description: Helicopter armed with rocket launcher.
+		Description: actor-ed-aircrafts-thunder.description
 	Selectable:
 		Bounds: 1312, 928, 0, 0
 	Health:
@@ -46,18 +46,18 @@ ed_aircrafts_thunder:
 		Actor: ed_aircrafts_thunder_husk
 		RequiresCondition: !airborne
 	Encyclopedia:
-		Category: ED - Aircraft
+		Category: actor-encyclopedia-category-ed-aircraft
 		Order: 2
 		Animation: DATABASE/PM14.FLC
-		Title: THUNDER - Battle Helicopter
-		Armor: Light
-		Armament: Small rocket launcher
-		Description: The THUNDER is based on a technically improved version of the STORM helicopter. It is fitted with a small rocket launcher instead of a machine gun. It can be used on static targets and large vehicles. It is not particularly useful in battles with moving targets such as A series androids or SILVER series battle units. A certain distance from the target is required and the maneuver needed to readjust its position when the target moves makes THUNDER extremely vulnerable.
+		Title: actor-ed-aircrafts-thunder-encyclopedia.title
+		Armor: actor-encyclopedia-armor-light
+		Armament: actor-ed-aircrafts-thunder-encyclopedia.armament
+		Description: actor-ed-aircrafts-thunder-encyclopedia.description
 
 ed_aircrafts_thunder_falling_husk:
 	Inherits: ^CoreAircraftFallingHusk
 	Tooltip:
-		Name: THUNDER
+		Name: actor-ed-aircrafts-thunder-falling-husk-name
 	RevealsShroud:
 		Range: 4c896
 	WithIdleOverlay@rotorslow:
@@ -71,6 +71,6 @@ ed_aircrafts_thunder_husk:
 	Inherits@2: ^HuskThrowsTurret
 	Inherits@3: ^HuskBurnsSmallFire
 	Tooltip:
-		Name: Husk (THUNDER)
+		Name: actor-ed-aircrafts-thunder-husk-name
 	ThrowsParticle@Turret:
 		Anim: rotorslow

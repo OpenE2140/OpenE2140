@@ -3,7 +3,7 @@ ed_vehicles_ht33r:
 	Inherits@2: ^CoreVehicleTurret
 	Inherits@3: ^LeavesLargeTracks
 	Tooltip:
-		Name: HT 33 R
+		Name: actor-ed-vehicles-ht33r.name
 	Valued:
 		Cost: 1200
 	Buildable:
@@ -12,7 +12,7 @@ ed_vehicles_ht33r:
 		BuildDuration: 113
 		BuildPaletteOrder: 60
 		Prerequisites: HeavyRockets
-		Description: Heavy tank armed long range heavy rocket launcher.\nCan target air units.
+		Description: actor-ed-vehicles-ht33r.description
 	Selectable:
 		Bounds: 944, 784, 0, 0
 	Health:
@@ -38,17 +38,17 @@ ed_vehicles_ht33r:
 	SpawnActorOnDeath:
 		Actor: ed_vehicles_ht33r_husk
 	Encyclopedia:
-		Category: ED - Vehicles
+		Category: actor-encyclopedia-category-ed-vehicles
 		Order: 6
 		Animation: DATABASE/PM06.FLC
-		Title: HT 33 R - Heavyweight Tank
-		Armor: Heavy
-		Armament: Launcher for big rockets
-		Description: The HT 33 R is based on the HT 30 LR and has three additional launchers for large, automatic long-range rockets. This makes the HT 33 R one of the most effective and destructive weapons for use against vehicles, structures and flying targets, even when used at long-distance.\n\nAll HT series tanks have outstanding armor-plating, which can offer protection for a relatively long period of time against enemy attacks. But again, the weight slows this tank down.
+		Title: actor-ed-vehicles-ht33r-encyclopedia.title
+		Armor: actor-encyclopedia-armor-heavy
+		Armament: actor-ed-vehicles-ht33r-encyclopedia.armament
+		Description: actor-ed-vehicles-ht33r-encyclopedia.description
 
 ed_vehicles_ht33r_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskThrowsTurret
 	Inherits@3: ^HuskBurnsBigFire
 	Tooltip:
-		Name: Husk (HT 33 R)
+		Name: actor-ed-vehicles-ht33r-husk-name

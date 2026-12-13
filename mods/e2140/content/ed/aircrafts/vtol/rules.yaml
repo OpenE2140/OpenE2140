@@ -2,7 +2,7 @@ ed_aircrafts_vtol:
 	Inherits@1: ^EdAircraft
 	Inherits@2: ^CoreAttackAircraft
 	Tooltip:
-		Name: VTOL
+		Name: actor-ed-aircrafts-vtol.name
 	Valued:
 		Cost: 900
 	Buildable:
@@ -11,7 +11,7 @@ ed_aircrafts_vtol:
 		BuildDuration: 75
 		BuildPaletteOrder: 40
 		Prerequisites: Flying
-		Description: Heavy aircraft armed with heavy rocket launcher.
+		Description: actor-ed-aircrafts-vtol.description
 	Selectable:
 		Bounds: 992, 848, 0, 0
 	Health:
@@ -39,18 +39,18 @@ ed_aircrafts_vtol:
 		Actor: ed_aircrafts_vtol_husk
 		RequiresCondition: !airborne
 	Encyclopedia:
-		Category: ED - Aircraft
+		Category: actor-encyclopedia-category-ed-aircraft
 		Order: 5
 		Animation: DATABASE/MP2_HAR.FLC
-		Title: Vertical Take-Off Flier
-		Armor: Light
-		Armament: Heavy rockets
-		Description: This unit was sorely missing from the ED's Air Force. Small, fast and heavily-armed, the Vertical Takeoff Flier is ideal for attacking distant targets. Equipped with heavy rockets, the Vertical Takeoff Flier is excellent at destroying structures and defence towers. Because of its light armor it is not necessarily suitable for action against massed units.
+		Title: actor-ed-aircrafts-vtol-encyclopedia.title
+		Armor: actor-encyclopedia-armor-light
+		Armament: actor-ed-aircrafts-vtol-encyclopedia.armament
+		Description: actor-ed-aircrafts-vtol-encyclopedia.description
 
 ed_aircrafts_vtol_falling_husk:
 	Inherits: ^CoreAircraftFallingHusk
 	Tooltip:
-		Name: VTOL
+		Name: actor-ed-aircrafts-vtol-falling-husk-name
 	RevealsShroud:
 		Range: 6c896
 	RenderSprites:
@@ -60,4 +60,4 @@ ed_aircrafts_vtol_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskBurnsSmallFire
 	Tooltip:
-		Name: Husk (VTOL)
+		Name: actor-ed-aircrafts-vtol-husk-name

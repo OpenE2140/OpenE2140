@@ -1,7 +1,7 @@
 ed_defenses_an_center:
 	Inherits: ^CoreBuilding
 	Tooltip:
-		Name: AN Center
+		Name: actor-ed-defenses-an-center-name
 	Health:
 		HP: 300
 	Power:
@@ -41,18 +41,18 @@ ed_defenses_an_center:
 		Range: 12c896
 		RequiresCondition: Powered
 	Encyclopedia:
-		Category: ED - Buildings
+		Category: actor-encyclopedia-category-ed-buildings
 		Order: 17
 		Animation: DATABASE/MP2_TOW.FLC
-		Title: AN Center
-		Armor: Light
-		Armament: None
-		Description: This structure has the same reconnaissance capabilities as a defence tower, but with a much larger radius.\n\nThis structure can cover large areas and make out SHADOW-camouflaged vehicles from great distances.
+		Title: actor-ed-defenses-an-center-encyclopedia.title
+		Armor: actor-encyclopedia-armor-light
+		Armament: actor-encyclopedia-armament-none
+		Description: actor-ed-defenses-an-center-encyclopedia.description
 
 ed_mcu_an_center:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile AN Center
+		Name: actor-ed-mcu-an-center.name
 	Transforms:
 		Offset: 0,0
 		IntoActor: ed_defenses_an_center
@@ -64,6 +64,6 @@ ed_mcu_an_center:
 		BuildDuration: 100
 		BuildPaletteOrder: 50
 		Prerequisites: anypower, IonCannon
-		Description: Long reveal range.\nDetects cloaked enemy units.
+		Description: actor-ed-mcu-an-center.description
 	WithTextDecoration:
 		Text: AN Center

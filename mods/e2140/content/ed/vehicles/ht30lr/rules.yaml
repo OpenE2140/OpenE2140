@@ -3,7 +3,7 @@ ed_vehicles_ht30lr:
 	Inherits@2: ^CoreVehicleTurret
 	Inherits@3: ^LeavesLargeTracks
 	Tooltip:
-		Name: HT 30 LR
+		Name: actor-ed-vehicles-ht30lr.name
 	Valued:
 		Cost: 1500
 	Buildable:
@@ -12,7 +12,7 @@ ed_vehicles_ht30lr:
 		BuildDuration: 113
 		BuildPaletteOrder: 50
 		Prerequisites: LightLaser
-		Description: Heavy tank armed with powerful laser beams and rockets.\nCan target air units.
+		Description: actor-ed-vehicles-ht30lr.description
 	Selectable:
 		Bounds: 944, 784, 0, 0
 	Health:
@@ -71,20 +71,20 @@ ed_vehicles_ht30lr:
 	SpawnActorOnDeath:
 		Actor: ed_vehicles_ht30lr_husk
 	Encyclopedia:
-		Category: ED - Vehicles
+		Category: actor-encyclopedia-category-ed-vehicles
 		Order: 5
 		Animation: DATABASE/PM05.FLC
-		Title: HT 30 LR - "Crusher"
-		Armor: Heavy
-		Armament: Two laser-guns and small rocket launcher
-		Description: HT series tanks are the heavyweights of the battle field. These huge tanks have a highly resistant armor-plating which efficiently protects them from any kind of weapon. The armor has simply everything you could wish for. It has two laser cannons, which are ideal for quickly and efficiently destroying anything, even moving targets and structures. During the relatively long length of time it takes to reload the generators, it can fire its lightweight rocket launchers. You can use these against airborne targets. The HT 30 LR is currently the best tank in the world and carries the name "Crusher". Its main disadvantage is lack of speed due to its tremendous weight of armor and weaponry.
+		Title: actor-ed-vehicles-ht30lr-encyclopedia.title
+		Armor: actor-encyclopedia-armor-heavy
+		Armament: actor-ed-vehicles-ht30lr-encyclopedia.armament
+		Description: actor-ed-vehicles-ht30lr-encyclopedia.description
 
 ed_vehicles_ht30lr_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskThrowsTurret
 	Inherits@3: ^HuskBurnsBigFire
 	Tooltip:
-		Name: Husk (HT 30 LR)
+		Name: actor-ed-vehicles-ht30lr-husk-name
 	ThrowsParticle@TurretSecondary:
 		Anim: turret_secondary
 		MaxThrowRange: 0c256

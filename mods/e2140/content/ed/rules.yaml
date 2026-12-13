@@ -1,8 +1,8 @@
 ^CoreWorld:
 	Faction@ED:
-		Name: ED
+		Name: faction-ed.name
 		InternalName: ed
-		Description: Eurasian Dynasty
+		Description: faction-ed.description
 
 World:
 	StartingUnits@ed_mcuonly:

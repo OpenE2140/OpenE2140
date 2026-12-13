@@ -2,7 +2,7 @@ ed_infantry_a03:
 	Inherits@1: ^EdInfantry
 	Inherits@2: ^CoreArmedSelfInfantry
 	Tooltip:
-		Name: Android A03
+		Name: actor-ed-infantry-a03.name
 	Valued:
 		Cost: 100
 	Buildable:
@@ -11,7 +11,7 @@ ed_infantry_a03:
 		BuildDuration: 100
 		BuildPaletteOrder: 30
 		Prerequisites: IonCannon
-		Description: Infantry armed with ion-cannon.\nCan disable enemy vehicles.\nCan capture enemy buildings.\nCan reinforce own buildings.
+		Description: actor-ed-infantry-a03.description
 	Health:
 		HP: 28
 	RevealsShroud:
@@ -24,10 +24,10 @@ ed_infantry_a03:
 	WithMuzzleOverlay@muzzle:
 		IgnoreOffset: True
 	Encyclopedia:
-		Category: ED - Infantry
+		Category: actor-encyclopedia-category-ed-infantry
 		Order: 3
 		Animation: DATABASE/A03.FLC
-		Title: Android A03
-		Armor: None
-		Armament: Ion cannon
-		Description: The A03 differs from the others in that it has an ion cannon for deactivating enemy vehicles. The HCU-M can then be used to repair and reprogram these vehicles.
+		Title: actor-ed-infantry-a03-encyclopedia.title
+		Armor: actor-ed-infantry-a03-encyclopedia.armor
+		Armament: actor-ed-infantry-a03-encyclopedia.armament
+		Description: actor-ed-infantry-a03-encyclopedia.description

@@ -1,7 +1,7 @@
 ed_defenses_silo:
 	Inherits: ^CoreBuilding
 	Tooltip:
-		Name: Silo
+		Name: actor-ed-defenses-silo.name
 	Health:
 		HP: 500
 	Building:
@@ -31,13 +31,13 @@ ed_defenses_silo:
 		IconPalette:
 		BeaconPosterPalette:
 		ChargeInterval: 6500
-		Name: Nuclear rocket
-		Description: Launches a devastating nuclear rocket\nat a target location.
-		SelectTargetTextNotification: Select target.
-		InsufficientPowerTextNotification: Insufficient power.
-		BeginChargeTextNotification: Nuclear rocket preparing.
-		EndChargeTextNotification: Nuclear rocket ready.
-		IncomingTextNotification: Nuclear rocket launch detected.
+		Name: actor-ed-defenses-silo.nukepower-name
+		Description: actor-ed-defenses-silo.nukepower-description
+		SelectTargetTextNotification: notification-support-powers-select-target
+		InsufficientPowerTextNotification: notification-support-powers-insufficient-power
+		BeginChargeTextNotification: notification-nuclear-silo-preparing
+		EndChargeTextNotification: notification-nuclear-silo-ready
+		IncomingTextNotification: notification-nuclear-silo-detected
 		MissileWeapon: ed_defenses_silo
 		MissileImage: projectile
 		MissileUp: nuclear_rocket_up
@@ -71,19 +71,19 @@ ed_defenses_silo:
 	SupportPowerChargeBar:
 	WithSupportPowerActivationAnimation:
 	Encyclopedia:
-		Category: ED - Buildings
+		Category: actor-encyclopedia-category-ed-buildings
 		Order: 13
 		Animation: DATABASE/X13.FLC
-		Title: Launcher for Nuclear Rockets
-		Armor: Heavy
-		Armament: None
-		Resistance: High
-		Description: The whole apparatus is under ground. Only the gate with heavy armor-plating is above the ground, opening shortly before the launch of a rocket and closing immediately after.\n\nA launcher for nuclear rockets holds only one rocket and cannot be used after the rocket has been launched. With its heavy armor-plating it can still be used to support a defense line.
+		Title: actor-ed-defenses-silo-encyclopedia.title
+		Armor: actor-encyclopedia-armor-heavy
+		Armament: actor-encyclopedia-armament-none
+		Resistance: actor-encyclopedia-resistance-high
+		Description: actor-ed-defenses-silo-encyclopedia.description
 
 ed_mcu_silo:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Silo
+		Name: actor-ed-mcu-silo.name
 	Transforms:
 		Offset: 0,0
 		IntoActor: ed_defenses_silo
@@ -95,6 +95,6 @@ ed_mcu_silo:
 		BuildDuration: 100
 		BuildPaletteOrder: 35
 		Prerequisites: NuclearWeapons, ed_buildings_bcc
-		Description: Superweapon.\nLaunches nukes.
+		Description: actor-ed-mcu-silo.description
 	WithTextDecoration:
 		Text: Silo

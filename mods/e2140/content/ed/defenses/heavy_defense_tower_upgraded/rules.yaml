@@ -1,7 +1,7 @@
 ed_defenses_heavy_defense_tower_upgraded:
 	Inherits: ^CoreTower
 	Tooltip:
-		Name: Heavy Def. Tower Upgr.
+		Name: actor-ed-defenses-heavy-defense-tower-upgraded-name
 	Health:
 		HP: 300
 	Building:
@@ -32,7 +32,7 @@ ed_defenses_heavy_defense_tower_upgraded:
 ed_mcu_heavy_defense_tower_upgraded:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Heavy Def. Tower Upgr.
+		Name: actor-ed-mcu-heavy-defense-tower-upgraded.name
 	Transforms:
 		Offset: 0,0
 		IntoActor: ed_defenses_heavy_defense_tower_upgraded
@@ -44,6 +44,6 @@ ed_mcu_heavy_defense_tower_upgraded:
 		BuildDuration: 75
 		BuildPaletteOrder: 25
 		Prerequisites: IonCannon, ed_buildings_tech_house
-		Description: Advanced defense.\nArmed with heavy ion-cannon.\nCan disable enemy vehicles.
+		Description: actor-ed-mcu-heavy-defense-tower-upgraded.description
 	WithTextDecoration:
 		Text: Heavy Def. Tower Upgr.

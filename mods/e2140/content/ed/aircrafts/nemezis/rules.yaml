@@ -2,7 +2,7 @@ ed_aircrafts_nemezis:
 	Inherits@1: ^EdAircraft
 	Inherits@2: ^CoreAttackAircraft
 	Tooltip:
-		Name: NEMEZIS
+		Name: actor-ed-aircrafts-nemezis.name
 	Valued:
 		Cost: 2300
 	Buildable:
@@ -11,7 +11,7 @@ ed_aircrafts_nemezis:
 		BuildDuration: 150
 		BuildPaletteOrder: 50
 		Prerequisites: NuclearWeapons
-		Description: Heavy bomber armed with powerful mini-nukes.
+		Description: actor-ed-aircrafts-nemezis.description
 	Selectable:
 		Bounds: 1680, 1648, 0, 0
 	Health:
@@ -37,18 +37,18 @@ ed_aircrafts_nemezis:
 		Actor: ed_aircrafts_nemezis_husk
 		RequiresCondition: !airborne
 	Encyclopedia:
-		Category: ED - Aircraft
+		Category: actor-encyclopedia-category-ed-aircraft
 		Order: 4
 		Animation: DATABASE/MP2_BOMB.FLC
-		Title: NEMEZIS - Heavy Nuclear Bomber
-		Armor: Heavy
-		Armament: Nuclear bombs
-		Description: The Heavy Nuclear Bomber is the ideal weapon for destroying enemy structures and units. Because of its long loading time, however, the Heavy Nuclear Bomber should never be deployed alone. The best results are reached when deployed in groups of several bombers.
+		Title: actor-ed-aircrafts-nemezis-encyclopedia.title
+		Armor: actor-encyclopedia-armor-heavy
+		Armament: actor-ed-aircrafts-nemezis-encyclopedia.armament
+		Description: actor-ed-aircrafts-nemezis-encyclopedia.description
 
 ed_aircrafts_nemezis_falling_husk:
 	Inherits: ^CoreAircraftFallingHusk
 	Tooltip:
-		Name: Heavy Bomber
+		Name: actor-ed-aircrafts-nemezis-falling-husk-name
 	RevealsShroud:
 		Range: 3c896
 	RenderSprites:
@@ -58,4 +58,4 @@ ed_aircrafts_nemezis_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskBurnsBigFire
 	Tooltip:
-		Name: Husk (NEMEZIS)
+		Name: actor-ed-aircrafts-nemezis-husk-name

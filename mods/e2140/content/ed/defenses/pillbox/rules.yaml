@@ -1,7 +1,7 @@
 ed_defenses_pillbox:
 	Inherits: ^CoreTower
 	Tooltip:
-		Name: Pillbox
+		Name: actor-ed-defenses-pillbox-name
 	Health:
 		HP: 900
 	Building:
@@ -25,19 +25,19 @@ ed_defenses_pillbox:
 		MuzzleSequence: muzzle
 	WithMuzzleOverlay@muzzle:
 	Encyclopedia:
-		Category: ED - Buildings
+		Category: actor-encyclopedia-category-ed-buildings
 		Order: 14
 		Animation: DATABASE/X14.FLC
-		Title: Pillbox
-		Armor: Resistant to conventional weapons, small rockets and fire
-		Armament: 8” double barrel canon
-		Resistance: High
-		Description: The low-lying bunker with heavy armor-plating is a strategic part of every line of defense. Even though it only contains an 8” double barrel gun, it is extremely resistant to all kinds of conventional weapons. Only large rockets or plasma guns can wear down the armor after some time.
+		Title: actor-ed-defenses-pillbox-encyclopedia.title
+		Armor: actor-ed-defenses-pillbox-encyclopedia.armor
+		Armament: actor-ed-defenses-pillbox-encyclopedia.armament
+		Resistance: actor-encyclopedia-resistance-high
+		Description: actor-ed-defenses-pillbox-encyclopedia.description
 
 ed_mcu_pillbox:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Pillbox
+		Name: actor-ed-mcu-pillbox.name
 	Transforms:
 		Offset: 0,0
 		IntoActor: ed_defenses_pillbox
@@ -49,6 +49,6 @@ ed_mcu_pillbox:
 		BuildDuration: 100
 		BuildPaletteOrder: 30
 		Prerequisites: NuclearReactor
-		Description: Basic defense.\nArmed with heavy machine gun.
+		Description: actor-ed-mcu-pillbox.description
 	WithTextDecoration:
 		Text: Pillbox

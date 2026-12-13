@@ -2,7 +2,7 @@ ed_aircrafts_storm:
 	Inherits@1: ^EdAircraft
 	Inherits@2: ^CoreAttackAircraft
 	Tooltip:
-		Name: STORM
+		Name: actor-ed-aircrafts-storm.name
 	Valued:
 		Cost: 500
 	Buildable:
@@ -11,7 +11,7 @@ ed_aircrafts_storm:
 		BuildDuration: 75
 		BuildPaletteOrder: 30
 		Prerequisites: Flying
-		Description: Helicopter armed with machine gun.
+		Description: actor-ed-aircrafts-storm.description
 	Selectable:
 		Bounds: 1312, 928, 0, 0
 	Health:
@@ -51,18 +51,18 @@ ed_aircrafts_storm:
 		Actor: ed_aircrafts_storm_husk
 		RequiresCondition: !airborne
 	Encyclopedia:
-		Category: ED - Aircraft
+		Category: actor-encyclopedia-category-ed-aircraft
 		Order: 1
 		Animation: DATABASE/PM13.FLC
-		Title: STORM - Reconnaissance Helicopter
-		Armor: Light
-		Armament: Large machine gun
-		Description: The STORM is a small helicopter fitted with a high power machine-gun. Since it is not well armed it is best used for reconnaissance flights or battles with small units, which don't have rocket launchers.
+		Title: actor-ed-aircrafts-storm-encyclopedia.title
+		Armor: actor-encyclopedia-armor-light
+		Armament: actor-ed-aircrafts-storm-encyclopedia.armament
+		Description: actor-ed-aircrafts-storm-encyclopedia.description
 
 ed_aircrafts_storm_falling_husk:
 	Inherits: ^CoreAircraftFallingHusk
 	Tooltip:
-		Name: STORM
+		Name: actor-ed-aircrafts-storm-falling-husk-name
 	RevealsShroud:
 		Range: 5c896
 	WithIdleOverlay@rotorslow:
@@ -76,6 +76,6 @@ ed_aircrafts_storm_husk:
 	Inherits@2: ^HuskThrowsTurret
 	Inherits@3: ^HuskBurnsSmallFire
 	Tooltip:
-		Name: Husk (STORM)
+		Name: actor-ed-aircrafts-storm-husk-name
 	ThrowsParticle@Turret:
 		Anim: rotorslow

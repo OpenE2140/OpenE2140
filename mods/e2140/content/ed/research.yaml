@@ -1,37 +1,37 @@
 Player:
 	Researchable@LaserDetector:
 		Id: LaserDetector
-		Name: Laser Detector
+		Name: research-laserdetector-name
 		Duration: 400
 		Level: 1
 		Factions: ed
 	Researchable@LaserCannon:
 		Id: LaserCannon
-		Name: Laser Cannon
+		Name: research-lasercannon-name
 		Duration: 1000
 		Level: 2
 		Factions: ed
 	Researchable@LightLaser:
 		Id: LightLaser
-		Name: Light Laser
+		Name: research-lightlaser-name
 		Duration: 1000
 		Level: 2
 		Factions: ed
 	Researchable@HighMedicine:
 		Id: HighMedicine
-		Name: High Medicine
+		Name: research-highmedicine-name
 		Duration: 333
 		Level: 3
 		Factions: ed
 	Researchable@IonCannon:
 		Id: IonCannon
-		Name: Ion Cannon
+		Name: research-ioncannon-name
 		Duration: 1000
 		Level: 4
 		Factions: ed
 	Researchable@NuclearWeapons:
 		Id: NuclearWeapons
-		Name: Nuclear Weapons
+		Name: research-nuclearweapons-name
 		Duration: 21000
 		Level: 5
 		Factions: ed

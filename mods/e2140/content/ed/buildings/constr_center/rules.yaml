@@ -1,7 +1,7 @@
 ed_buildings_constr_center:
 	Inherits: ^CoreElevatorFactory
 	Tooltip:
-		Name: Constr. Center
+		Name: actor-ed-buildings-constr-center-name
 	Health:
 		HP: 1500
 	WithIdleOverlay@Powered:
@@ -82,14 +82,14 @@ ed_buildings_constr_center:
 		ExitCell: 3,1
 		Facing: 896
 	Encyclopedia:
-		Category: ED - Buildings
+		Category: actor-encyclopedia-category-ed-buildings
 		Order: 1
 		Animation: DATABASE/X09.FLC
-		Title: Headquarter (Construction Center)
-		Armor: Resistant to conventional weapons
-		Armament: None
-		Resistance: High
-		Description: The Construction Center is the headquarters. The MCU construction vehicles are built there to be used later in constructing all kinds of structures. The Construction Center is also used to build the BANTHA heavy transporter, the mobile repair unit HCU-M and the HEAVY LIFTER.\n\nThe Construction Center can also be used to build an MCU construction vehicle to build another Construction Center.
+		Title: actor-ed-buildings-constr-center-encyclopedia.title
+		Armor: actor-ed-buildings-constr-center-encyclopedia.armor
+		Armament: actor-encyclopedia-armament-none
+		Resistance: actor-encyclopedia-resistance-high
+		Description: actor-ed-buildings-constr-center-encyclopedia.description
 
 	# Enable cash cheat for cheating AI bot.
 	Inherits@AI: ^AICashCheat
@@ -97,7 +97,7 @@ ed_buildings_constr_center:
 ed_mcu_constr_center:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Construction Center
+		Name: actor-ed-mcu-constr-center.name
 	Transforms:
 		IntoActor: ed_buildings_constr_center
 	Valued:
@@ -108,7 +108,7 @@ ed_mcu_constr_center:
 		BuildDuration: 163
 		BuildPaletteOrder: 40
 		Prerequisites: NuclearEngine
-		Description: The main headquarters.\nAllows production of MCUs and utility units.
+		Description: actor-ed-mcu-constr-center.description
 	BaseBuilding:
 	WithTextDecoration:
 		Text: Constr. Center

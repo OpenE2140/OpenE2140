@@ -1,7 +1,7 @@
 ed_aircrafts_hat:
 	Inherits: ^EdAircraft
 	Tooltip:
-		Name: HAT
+		Name: actor-ed-aircrafts-hat.name
 	Valued:
 		Cost: 1000
 	Buildable:
@@ -10,7 +10,7 @@ ed_aircrafts_hat:
 		BuildDuration: 100
 		BuildPaletteOrder: 20
 		Prerequisites: Flying
-		Description: Air infantry transport.\nUnarmed.
+		Description: actor-ed-aircrafts-hat.description
 	Selectable:
 		Bounds: 1184, 1072, 0, 0
 	Health:
@@ -48,18 +48,18 @@ ed_aircrafts_hat:
 	UpdatesPlayerStatistics:
 		AddToArmyValue: false
 	Encyclopedia:
-		Category: ED - Aircraft
+		Category: actor-encyclopedia-category-ed-aircraft
 		Order: 3
 		Animation: DATABASE/PM15.FLC
-		Title: HAT - Transport Helicopter
-		Armor: Medium
-		Armament: None
-		Description: The HAT is a turbine powered transporter, whose four turbines enable it to quickly reach high altitudes and cover large distances very fast.\n\nHAT can transport up to six A or SILVER units and is heavily armored, unusual for an airborne machine. It is ideal for moving troops, withstanding rocket fire for a relatively long period of time. It is fast enough to maneuver itself out of the line of enemy rocket attacks.
+		Title: actor-ed-aircrafts-hat-encyclopedia.title
+		Armor: actor-encyclopedia-armor-medium
+		Armament: actor-encyclopedia-armament-none
+		Description: actor-ed-aircrafts-hat-encyclopedia.description
 
 ed_aircrafts_hat_falling_husk:
 	Inherits: ^CoreAircraftFallingHusk
 	Tooltip:
-		Name: HAT
+		Name: actor-ed-aircrafts-hat-falling-husk-name
 	RevealsShroud:
 		Range: 4c896
 	RenderSprites:
@@ -69,4 +69,4 @@ ed_aircrafts_hat_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskBurnsBigFire
 	Tooltip:
-		Name: Husk (HAT)
+		Name: actor-ed-aircrafts-hat-husk-name

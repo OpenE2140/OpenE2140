@@ -2,7 +2,7 @@ ed_vehicles_screamer:
 	Inherits@1: ^EdVehicle
 	Inherits@2: ^LeavesMedium2Tracks
 	Tooltip:
-		Name: SCREAMER
+		Name: actor-ed-vehicles-screamer.name
 	Valued:
 		Cost: 900
 	Buildable:
@@ -11,7 +11,7 @@ ed_vehicles_screamer:
 		BuildDuration: 75
 		BuildPaletteOrder: 120
 		Prerequisites: IonCannon
-		Description: Detects cloaked enemy units.\nDisrupts new enemy unit orders.
+		Description: actor-ed-vehicles-screamer.description
 	Selectable:
 		Bounds: 1024, 928, 0, 0
 	Health:
@@ -41,17 +41,17 @@ ed_vehicles_screamer:
 	-ExternalCondition@Interference:
 	-WithDecoration@Interference:
 	Encyclopedia:
-		Category: ED - Vehicles
+		Category: actor-encyclopedia-category-ed-vehicles
 		Order: 12
 		Animation: DATABASE/PM12.FLC
-		Title: SCREAMER
-		Armor: Medium
-		Armament: None
-		Description: This tracer vehicle is one of the Eurasian Dynasty's most recent developments. Once they had cracked the UCS' transmission code, they completed the development of a communication vehicle, named SCREAMER in record time. This vehicle can, when within medium range, scramble the transmission frequencies used by the UCS. Once these transmissions have been scrambled, all UCS units within the SCREAMER's range lose contact with their control computer and have to rely on their own artificial intelligence, receiving neither commands nor information about the movements and strength of the enemy. The SCREAMER can also disable the camouflage device used by the UCS' SHADOW unit. It works at longer ranges than the SHADOW.
+		Title: actor-ed-vehicles-screamer-encyclopedia.title
+		Armor: actor-encyclopedia-armor-medium
+		Armament: actor-encyclopedia-armament-none
+		Description: actor-ed-vehicles-screamer-encyclopedia.description
 
 ed_vehicles_screamer_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskThrowsTurret
 	Inherits@3: ^HuskBurnsSmallFire
 	Tooltip:
-		Name: Husk (SCREAMER)
+		Name: actor-ed-vehicles-screamer-husk-name

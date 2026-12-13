@@ -3,7 +3,7 @@ ed_vehicles_warhammer:
 	Inherits@2: ^CoreVehicleTurret
 	Inherits@3: ^LeavesLargeTracks
 	Tooltip:
-		Name: WARHAMMER
+		Name: actor-ed-vehicles-warhammer.name
 	Valued:
 		Cost: 1200
 	Buildable:
@@ -12,7 +12,7 @@ ed_vehicles_warhammer:
 		BuildDuration: 113
 		BuildPaletteOrder: 130
 		Prerequisites: AiMine
-		Description: Super heavy tank armed with triple cannon.
+		Description: actor-ed-vehicles-warhammer.description
 	Selectable:
 		Bounds: 1280, 1248, 0, 0
 	Health:
@@ -45,17 +45,17 @@ ed_vehicles_warhammer:
 	LeavesTrackTrails:
 		Sequences: track_warhammer
 	Encyclopedia:
-		Category: ED - Vehicles
+		Category: actor-encyclopedia-category-ed-vehicles
 		Order: 13
 		Animation: DATABASE/MP2_HT.FLC
-		Title: WARHAMMER
-		Armor: Heavy
-		Armament: Three heavy cannon
-		Description: The ED's newest development, the Warhammer has some unique properties. The extremely stable, heavy armor gives this tank a long life on the battlefield. Plus, it's equipped with enough firepower to be used as a SPIDER-killer.
+		Title: actor-ed-vehicles-warhammer-encyclopedia.title
+		Armor: actor-encyclopedia-armor-heavy
+		Armament: actor-ed-vehicles-warhammer-encyclopedia.armament
+		Description: actor-ed-vehicles-warhammer-encyclopedia.description
 
 ed_vehicles_warhammer_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskThrowsTurret
 	Inherits@3: ^HuskBurnsBigFire
 	Tooltip:
-		Name: Husk (WARHAMMER)
+		Name: actor-ed-vehicles-warhammer-husk-name

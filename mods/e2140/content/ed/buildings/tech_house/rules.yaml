@@ -1,7 +1,7 @@
 ed_buildings_tech_house:
 	Inherits: ^CoreElevatorFactory
 	Tooltip:
-		Name: Tech House
+		Name: actor-ed-buildings-tech-house-name
 	Health:
 		HP: 1000
 	Power:
@@ -70,19 +70,19 @@ ed_buildings_tech_house:
 		ExitCell: 2,0
 		Facing: 0
 	Encyclopedia:
-		Category: ED - Buildings
+		Category: actor-encyclopedia-category-ed-buildings
 		Order: 3
 		Animation: DATABASE/X11.FLC
-		Title: Vehicle Factory (Tech House)
-		Armor: Resistant to conventional weapons
-		Armament: None
-		Resistance: Medium
-		Description: All vehicles are manufactured in the Tech House, except for the BANTHA, the HCU-M and the HEAVY-LIFTER, which are manufactured in the Construction Center. This means all other vehicles, tanks, flying machines and heavy battle machines. A big part of the production takes place above ground.
+		Title: actor-ed-buildings-tech-house-encyclopedia.title
+		Armor: actor-ed-buildings-tech-house-encyclopedia.armor
+		Armament: actor-encyclopedia-armament-none
+		Resistance: actor-encyclopedia-resistance-medium
+		Description: actor-ed-buildings-tech-house-encyclopedia.description
 
 ed_mcu_tech_house:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Tech House
+		Name: actor-ed-mcu-tech-house.name
 	Transforms:
 		IntoActor: ed_buildings_tech_house
 	Valued:
@@ -93,6 +93,6 @@ ed_mcu_tech_house:
 		BuildDuration: 125
 		BuildPaletteOrder: 30
 		Prerequisites: anypower
-		Description: Allows production of vehicles.
+		Description: actor-ed-mcu-tech-house.description
 	WithTextDecoration:
 		Text: Tech House

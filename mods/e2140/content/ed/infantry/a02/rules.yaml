@@ -2,7 +2,7 @@ ed_infantry_a02:
 	Inherits@1: ^EdInfantry
 	Inherits@2: ^CoreArmedSelfInfantry
 	Tooltip:
-		Name: Android A02
+		Name: actor-ed-infantry-a02.name
 	Valued:
 		Cost: 75
 	Buildable:
@@ -11,7 +11,7 @@ ed_infantry_a02:
 		BuildDuration: 75
 		BuildPaletteOrder: 20
 		Prerequisites: RocketEngine
-		Description: Infantry armed with rocket launcher.\nCan target air units.\nCan capture enemy buildings.\nCan reinforce own buildings.
+		Description: actor-ed-infantry-a02.description
 	Health:
 		HP: 28
 	RevealsShroud:
@@ -39,10 +39,10 @@ ed_infantry_a02:
 		Count: 1
 	WithMuzzleOverlay@muzzle:
 	Encyclopedia:
-		Category: ED - Infantry
+		Category: actor-encyclopedia-category-ed-infantry
 		Order: 2
 		Animation: DATABASE/A02.FLC
-		Title: Android A02
-		Armor: None
-		Armament: Rocket launcher
-		Description: The A02 is an enhanced version of the A01. They have the same features and differ only in weaponry. The A02 has a rocket launcher and is ideal for destroying heavyweight enemy vehicles. You can also use it for ground to air combat, its wide range rocket launcher enabling you to hit airborne targets.
+		Title: actor-ed-infantry-a02-encyclopedia.title
+		Armor: actor-ed-infantry-a02-encyclopedia.armor
+		Armament: actor-ed-infantry-a02-encyclopedia.armament
+		Description: actor-ed-infantry-a02-encyclopedia.description

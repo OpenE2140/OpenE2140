@@ -2,7 +2,7 @@ ed_ships_kt30:
 	Inherits@1: ^EdShip
 	Inherits@2: ^CoreTurret
 	Tooltip:
-		Name: KT 30
+		Name: actor-ed-ships-kt30.name
 	Valued:
 		Cost: 2000
 	Buildable:
@@ -11,7 +11,7 @@ ed_ships_kt30:
 		BuildDuration: 175
 		BuildPaletteOrder: 30
 		Prerequisites: HeavyRockets
-		Description: Battleship armed with heavy and light rocket launchers.\nCan target air units.
+		Description: actor-ed-ships-kt30.description
 	Selectable:
 		Bounds: 1984, 1792, 0, 0
 	Health:
@@ -70,20 +70,20 @@ ed_ships_kt30:
 	SpawnActorOnDeath:
 		Actor: ed_ships_kt30_husk
 	Encyclopedia:
-		Category: ED - Ships
+		Category: actor-encyclopedia-category-ed-ships
 		Order: 3
 		Animation: DATABASE/PM18.FLC
-		Title: KT 30 - Battleship
-		Armor: Heavy
-		Armament: Launcher for small and heavy self-guided rockets
-		Description: The KT 30 is a medium-sized battleship with heavy armor-plating and heavy weapons. Its disadvantage is its low speed but its heavy armorplating and its two rocket launchers with self-guided missiles, both small and large, make it a force to be reckoned with. The KT 30 can be used to fight hostile ships or buildings that are close to shore. You can use the small rockets against air-attacks. These features gave the KT 30 the nickname “swimming castle”.
+		Title: actor-ed-ships-kt30-encyclopedia.title
+		Armor: actor-encyclopedia-armor-heavy
+		Armament: actor-ed-ships-kt30-encyclopedia.armament
+		Description: actor-ed-ships-kt30-encyclopedia.description
 
 ed_ships_kt30_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskThrowsTurret
 	Inherits@3: ^HuskBurnsBigFire
 	Tooltip:
-		Name: Husk (KT 30)
+		Name: actor-ed-ships-kt30-husk-name
 	ThrowsParticle@Turret:
 		Anim: turret
 		MaxThrowRange: 0c256

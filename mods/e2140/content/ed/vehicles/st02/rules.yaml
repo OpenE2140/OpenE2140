@@ -3,7 +3,7 @@ ed_vehicles_st02:
 	Inherits@2: ^CoreVehicleTurret
 	Inherits@3: ^LeavesSmallTracks
 	Tooltip:
-		Name: ST 02
+		Name: actor-ed-vehicles-st02.name
 	Valued:
 		Cost: 350
 	Buildable:
@@ -12,7 +12,7 @@ ed_vehicles_st02:
 		BuildDuration: 75
 		BuildPaletteOrder: 20
 		Prerequisites: RocketEngine
-		Description: Light tank armed with rocket launcher.\nCan target air units.
+		Description: actor-ed-vehicles-st02.description
 	Selectable:
 		Bounds: 768, 544, 0, 0
 	Health:
@@ -39,17 +39,17 @@ ed_vehicles_st02:
 	SpawnActorOnDeath:
 		Actor: ed_vehicles_st02_husk
 	Encyclopedia:
-		Category: ED - Vehicles
+		Category: actor-encyclopedia-category-ed-vehicles
 		Order: 2
 		Animation: DATABASE/PM02.FLC
-		Title: ST 02 - Small Tank
-		Armor: Light
-		Armament: Small rockets
-		Description: The ST 02 is a small tank, based on the ST 01B, which is fitted out with a lightweight rocket launcher. It is ideal for launching attacks on small airborne targets and buildings.\n\nIts lightweight armor, makes it an easy target for the SILVER series battle units. It should be escorted by several A-series androids in this sort of battle. Just like the ST 01B, it should not be used in battles with enemy HELL-series battle units, since the armor is easily burned by the DXC-additive in their napalm bombs.
+		Title: actor-ed-vehicles-st02-encyclopedia.title
+		Armor: actor-encyclopedia-armor-light
+		Armament: actor-ed-vehicles-st02-encyclopedia.armament
+		Description: actor-ed-vehicles-st02-encyclopedia.description
 
 ed_vehicles_st02_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskThrowsTurret
 	Inherits@3: ^HuskBurnsSmallFire
 	Tooltip:
-		Name: Husk (ST 01B)
+		Name: actor-ed-vehicles-st02-husk-name

@@ -1,7 +1,7 @@
 ed_defenses_defense_tower_upgraded:
 	Inherits: ^CoreTower
 	Tooltip:
-		Name: Defense Tower Upgr.
+		Name: actor-ed-defenses-defense-tower-upgraded-name
 	Health:
 		HP: 150
 	Building:
@@ -32,7 +32,7 @@ ed_defenses_defense_tower_upgraded:
 ed_mcu_defense_tower_upgraded:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Defense Tower Upgr.
+		Name: actor-ed-mcu-defense-tower-upgraded.name
 	Transforms:
 		Offset: 0,0
 		IntoActor: ed_defenses_defense_tower_upgraded
@@ -44,6 +44,6 @@ ed_mcu_defense_tower_upgraded:
 		BuildDuration: 75
 		BuildPaletteOrder: 15
 		Prerequisites: LaserCannon, ed_buildings_bio_center
-		Description: Basic defense.\nArmed with laser cannon.
+		Description: actor-ed-mcu-defense-tower-upgraded.description
 	WithTextDecoration:
 		Text: Defense Tower Upgr.

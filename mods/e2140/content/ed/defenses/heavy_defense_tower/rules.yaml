@@ -1,7 +1,7 @@
 ed_defenses_heavy_defense_tower:
 	Inherits: ^CoreTower
 	Tooltip:
-		Name: Heavy Def. Tower
+		Name: actor-ed-defenses-heavy-defense-tower-name
 	Health:
 		HP: 300
 	Building:
@@ -33,19 +33,19 @@ ed_defenses_heavy_defense_tower:
 		LocalOffset: 200,100,100,200,-100,100,200,0,100
 		MuzzlePalette:
 	Encyclopedia:
-		Category: ED - Buildings
+		Category: actor-encyclopedia-category-ed-buildings
 		Order: 16
 		Animation: DATABASE/X16.FLC
-		Title: Heavy Defense Tower
-		Armor: Resistant to conventional weapons, small rockets and fire
-		Armament: Triple launcher for heavy rockets, can be upgraded with an ion-cannon.
-		Resistance: High
-		Description: The heavy defense tower is the big brother of the defense tower standing approximately 20 ft. high. It has heavy armor-plating and triple launchers for heavy, self-guided rockets. It can be upgraded with heavy ion-cannon when the technology for its construction has been invented.
+		Title: actor-ed-defenses-heavy-defense-tower-encyclopedia.title
+		Armor: actor-ed-defenses-heavy-defense-tower-encyclopedia.armor
+		Armament: actor-ed-defenses-heavy-defense-tower-encyclopedia.armament
+		Resistance: actor-encyclopedia-resistance-high
+		Description: actor-ed-defenses-heavy-defense-tower-encyclopedia.description
 
 ed_mcu_heavy_defense_tower:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Heavy Def. Tower
+		Name: actor-ed-mcu-heavy-defense-tower.name
 	Transforms:
 		Offset: 0,0
 		IntoActor: ed_defenses_heavy_defense_tower
@@ -57,6 +57,6 @@ ed_mcu_heavy_defense_tower:
 		BuildDuration: 75
 		BuildPaletteOrder: 20
 		Prerequisites: HeavyRockets, ed_buildings_tech_house
-		Description: Advanced defense.\nArmed with heavy rocket launcher.\nCan target air units.
+		Description: actor-ed-mcu-heavy-defense-tower.description
 	WithTextDecoration:
 		Text: Heavy Def. Tower
