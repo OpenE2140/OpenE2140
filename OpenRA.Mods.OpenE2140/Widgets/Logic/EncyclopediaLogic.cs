@@ -34,6 +34,30 @@ public class EncyclopediaLogic : ChromeLogic
 {
 	private enum AnimationType { Video, Sprite }
 
+	[FluentReference("armor")]
+	private const string ArmorLabel = "actor-encyclopedia-armor-label";
+
+	[FluentReference("armament")]
+	private const string ArmamentLabel = "actor-encyclopedia-armament-label";
+
+	[FluentReference("resistance")]
+	private const string ResistanceLabel = "actor-encyclopedia-resistance-label";
+
+	[FluentReference("price")]
+	private const string PriceLabel = "actor-encyclopedia-price-label";
+
+	[FluentReference]
+	private const string EnergyNoneLabel = "actor-encyclopedia-energy-none";
+
+	[FluentReference("amount")]
+	private const string EnergySuppliesLabel = "actor-encyclopedia-energy-supplies";
+
+	[FluentReference("amount")]
+	private const string EnergyRequirementsLabel = "actor-encyclopedia-energy-requirements";
+
+	[FluentReference("research")]
+	private const string ResearchRequirementsLabel = "actor-encyclopedia-research-requirements";
+
 	private readonly World world;
 	private readonly ModData modData;
 
@@ -145,7 +169,8 @@ public class EncyclopediaLogic : ChromeLogic
 	private void CreateActorGroup(string title, IEnumerable<ActorInfo> actors)
 	{
 		var header = ScrollItemWidget.Setup(this.headerTemplate, () => false, () => { });
-		header.Get<LabelWidget>("LABEL").GetText = () => title;
+		var titleLabelText = FluentProvider.GetMessage(title);
+		header.Get<LabelWidget>("LABEL").GetText = () => titleLabelText;
 		this.actorList.AddChild(header);
 
 		foreach (var actor in actors)
@@ -160,7 +185,7 @@ public class EncyclopediaLogic : ChromeLogic
 			var name = actor.TraitInfoOrDefault<TooltipInfo>()?.Name;
 
 			if (!string.IsNullOrEmpty(name))
-				WidgetUtils.TruncateLabelToTooltip(label, name);
+				WidgetUtils.TruncateLabelToTooltip(label, FluentProvider.GetMessage(name));
 
 			if (this.firstItem == null)
 			{
@@ -228,25 +253,45 @@ public class EncyclopediaLogic : ChromeLogic
 		if (info != null)
 		{
 			if (info.Title != null)
-				text += $"{info.Title}\n\n";
+			{
+				var title = FluentProvider.GetMessage(info.Title);
+
+				if (!string.IsNullOrEmpty(title))
+					text += $"{title}\n\n";
+			}
 
 			// TODO must come from an armor trait!
 			if (info.Armor != null)
-				text += $"Armor: {info.Armor}\n";
+			{
+				var armor = FluentProvider.GetMessage(info.Armor);
+
+				if (!string.IsNullOrEmpty(armor))
+					text += FluentProvider.GetMessage(ArmorLabel, "armor", armor) + "\n";
+			}
 
 			// TODO must come from the armament trait!
 			if (info.Armament != null)
-				text += $"Armament: {info.Armament}\n";
+			{
+				var armament = FluentProvider.GetMessage(info.Armament);
+
+				if (!string.IsNullOrEmpty(armament))
+					text += FluentProvider.GetMessage(ArmamentLabel, "armament", armament) + "\n";
+			}
 
 			// TODO must come from the building trait!
 			if (info.Resistance != null)
-				text += $"Resistance: {info.Resistance}\n";
+			{
+				var resistance = FluentProvider.GetMessage(info.Resistance);
+
+				if (!string.IsNullOrEmpty(resistance))
+					text += FluentProvider.GetMessage(ResistanceLabel, "resistance", resistance) + "\n";
+			}
 		}
 
 		var valued = (mcu ?? actor).TraitInfoOrDefault<ValuedInfo>();
 
 		if (valued != null)
-			text += $"Price: {valued.Cost}\n";
+			text += FluentProvider.GetMessage(PriceLabel, "price", valued.Cost) + "\n";
 
 		var power = actor.TraitInfoOrDefault<PowerInfo>();
 
@@ -254,9 +299,9 @@ public class EncyclopediaLogic : ChromeLogic
 		{
 			text += power.Amount switch
 			{
-				0 => "Energy usage: None - contains a power generator\n",
-				> 0 => $"Energy supplied: {power.Amount} energy units\n",
-				< 0 => $"Energy requirements: {power.Amount} energy units\n"
+				0 => FluentProvider.GetMessage(EnergyNoneLabel) + "\n",
+				> 0 => FluentProvider.GetMessage(EnergySuppliesLabel, "amount", power.Amount) + "\n",
+				< 0 => FluentProvider.GetMessage(EnergyRequirementsLabel, "amount", power.Amount) + "\n"
 			};
 		}
 
@@ -270,14 +315,17 @@ public class EncyclopediaLogic : ChromeLogic
 				.ToArray();
 
 			if (research.Length > 0)
-				text += $"Research requirements: {string.Join(", ", research)}\n";
+				text += FluentProvider.GetMessage(ResearchRequirementsLabel, "research", string.Join(", ", research)) + "\n";
 		}
 
 		if (text != string.Empty)
 			text += "\n\n";
 
 		if (info != null && !string.IsNullOrEmpty(info.Description))
-			text += WidgetUtils.WrapText($"{info.Description.Replace("\\n", "\n").Trim()}\n", this.descriptionLabel.Bounds.Width, this.descriptionFont);
+		{
+			var description = FluentProvider.GetMessage(info.Description);
+			text += WidgetUtils.WrapText($"{description.Replace("\\n", "\n").Trim()}\n", this.descriptionLabel.Bounds.Width, this.descriptionFont);
+		}
 
 		var height = this.descriptionFont.Measure(text).Y;
 		this.descriptionLabel.Text = text;
