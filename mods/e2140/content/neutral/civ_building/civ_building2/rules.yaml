@@ -1,7 +1,5 @@
 neutral_building_civ_2:
 	Inherits: ^CoreCivilianBuilding
-	Tooltip:
-		Name: Civilian building
 	Building:
 		LocalCenterOffset: -450,-480,0
 	HitShape@Left:

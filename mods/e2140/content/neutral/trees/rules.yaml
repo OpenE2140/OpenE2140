@@ -4,7 +4,7 @@
 		Type: Circle
 			Radius: 512
 	Tooltip:
-		Name: Trees
+		Name: meta-tree-name
 	Health:
 		HP: 150
 	Interactable:
@@ -37,4 +37,4 @@ neutral_tree05:
 neutral_tree06:
 	Inherits: ^Tree
 	Tooltip:
-		Name: Tree
+		Name: actor-neutral-tree06-name

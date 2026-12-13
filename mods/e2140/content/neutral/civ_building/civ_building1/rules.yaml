@@ -1,7 +1,5 @@
 neutral_building_civ_1:
 	Inherits: ^CoreCivilianBuilding
-	Tooltip:
-		Name: Civilian building
 	Building:
 		Dimensions: 3,3
 		Footprint: xxx xxx ===

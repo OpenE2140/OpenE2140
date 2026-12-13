@@ -1,5 +1,7 @@
 ^CoreCivilianBuilding:
 	Inherits: ^CoreBuilding
+	Tooltip:
+		Name: actor-neutral-building-civ-name
 	Building:
 		Dimensions: 3,3
 		Footprint: xx= xx= ===

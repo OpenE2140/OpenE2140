@@ -4,7 +4,7 @@
 		Type: Circle
 			Radius: 256
 	Tooltip:
-		Name: Lamp
+		Name: meta-lamp-name
 	Health:
 		HP: 150
 	Interactable:

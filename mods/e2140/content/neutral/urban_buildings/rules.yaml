@@ -1,7 +1,7 @@
 ^UrbanBuilding:
 	Inherits: ^CoreDecoration
 	Tooltip:
-		Name: Abandoned building
+		Name: meta-urbanbuilding-name
 	Interactable:
 	Building:
 		Dimensions: 2,2

@@ -4,7 +4,7 @@
 		Type: Circle
 			Radius: 512
 	Tooltip:
-		Name: Pipe
+		Name: meta-pipenode-name
 	Health:
 		HP: 100
 	Interactable:

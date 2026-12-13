@@ -24,3 +24,11 @@ Sequences:
 	e2140|content/neutral/civ_building/civ_building6/sequences.yaml
 	e2140|content/neutral/urban_buildings/sequences.yaml
 	e2140|content/neutral/urban2_buildings/sequences.yaml
+
+FluentMessages:
+	e2140|content/neutral/civ_building/strings.ftl
+	e2140|content/neutral/lamps/strings.ftl
+	e2140|content/neutral/pipes/strings.ftl
+	e2140|content/neutral/trees/strings.ftl
+	e2140|content/neutral/urban_buildings/strings.ftl
+	e2140|content/neutral/urban2_buildings/strings.ftl
