@@ -24,11 +24,13 @@ public class ResearchableInfo : TraitInfo, ITechTreePrerequisiteInfo
 	[Desc("The internal id of the research.")]
 	public readonly string Id = string.Empty;
 
+	[FluentReference]
 	[Desc("The display name for this research.")]
 	public readonly string Name = string.Empty;
 
+	[FluentReference(optional: true)]
 	[Desc("The description for this research.")]
-	public readonly string Description = string.Empty;
+	public readonly string? Description;
 
 	[Desc("The level for this research.")]
 	public readonly int Level;
