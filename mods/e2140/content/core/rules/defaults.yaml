@@ -73,7 +73,7 @@
 		DeltaV: -0.1
 	# Play sound notification on destruction
 	ActorLostNotification:
-		TextNotification: Unit lost.
+		TextNotification: notification-unit-lost
 	# Units are added to the observer stats.
 	UpdatesPlayerStatistics:
 
@@ -117,7 +117,7 @@
 	# Play sound notification on destruction
 	ActorLostNotification:
 		Notification: BuildingDestroyed
-		TextNotification: Structure destroyed.
+		TextNotification: notification-structure-destroyed
 	# The view radius of buildings.
 	RevealsShroud:
 		Range: 4c896
@@ -205,9 +205,9 @@
 		RequiresSelection: True
 	# Play notification, when the building is conquered or lost to enemy.
 	BuildingConqueredNotification:
-		TextNotification: Building captured.
+		TextNotification: notification-building-conquered
 		LoseNotification: BuildingLost
-		LoseTextNotification: Building lost to enemy.
+		LoseTextNotification: notification-building-lose-conquered
 	# Buildings are added to the observer stats.
 	UpdatesPlayerStatistics:
 
@@ -943,7 +943,7 @@
 		RequiresForceFire: true
 	# Generic name for husks.
 	Tooltip:
-		GenericName: Destroyed Vehicle
+		GenericName: meta-husk-generic-name
 	# Husks explode if killed or disappear.
 	FireWarheadsOnDeath:
 		Weapon: HuskExplosion

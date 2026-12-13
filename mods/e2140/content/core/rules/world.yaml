@@ -39,7 +39,7 @@
 			Resources:
 				Sequences: idle
 				Palette:
-				Name: Resources
+				Name: resource-name
 
 # Ingame specific world setup.
 World:

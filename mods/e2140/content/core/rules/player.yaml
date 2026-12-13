@@ -41,12 +41,12 @@ Player:
 	# Player resources
 	PlayerResources:
 		InsufficientFundsNotification: InsufficientCash
-		InsufficientFundsTextNotification: Insufficient cash.
+		InsufficientFundsTextNotification: notification-insufficient-funds
 		SelectableCash: 3000, 5000, 7500, 10000, 20000, 50000
 		DefaultCash: 5000
 	# Notifications
 	DamageNotifier:
-		TextNotification: Base under attack.
+		TextNotification: notification-base-under-attack
 		ValidTargets: Structure, Defense
 		Notification: BaseAttack
 	# Tech

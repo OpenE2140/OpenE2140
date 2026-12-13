@@ -8,10 +8,27 @@ options-starting-units =
     .light-support = Light Support
     .heavy-support = Heavy Support
 
+resource-name = Resources
+
 faction-random =
     .name = Any
     .description = Random Faction
      A random faction is chosen at the start of the game
+
+## defaults.yaml
+
+notification-building-lose-conquered = Building lost to enemy.
+notification-building-conquered = Building captured.
+
+notification-unit-lost = Unit lost.
+notification-structure-destroyed = Structure destroyed.
+
+meta-husk-generic-name = Destroyed Vehicle
+
+
+## player.yaml
+notification-base-under-attack = Base under attack.
+notification-insufficient-funds = Insufficient cash.
 
 
 ## RushProtection
@@ -236,3 +253,7 @@ actor-encyclopedia-energy-none = Energy usage: None - contains a power generator
 actor-encyclopedia-energy-supplies = Energy supplied: { $amount } energy units
 actor-encyclopedia-energy-requirements = Energy requirements: { $amount } energy units
 actor-encyclopedia-research-requirements = Research requirements: { $research }
+
+## misc.yaml
+actor-camera-name = camera
+actor-waypoint-name = Waypoint

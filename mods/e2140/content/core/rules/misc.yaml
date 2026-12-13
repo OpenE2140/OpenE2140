@@ -1,7 +1,7 @@
 camera:
 	Interactable:
 	EditorOnlyTooltip:
-		Name: camera
+		Name: actor-camera-name
 	Immobile:
 		OccupiesSpace: false
 	RevealsShroud:
@@ -18,7 +18,7 @@ camera:
 waypoint:
 	Interactable:
 	EditorOnlyTooltip:
-		Name: Waypoint
+		Name: actor-waypoint-name
 	Immobile:
 		OccupiesSpace: false
 	WithSpriteBody:
