@@ -1,41 +1,41 @@
 Player:
 	Researchable@NuclearReactor:
 		Id: NuclearReactor
-		Name: Nuclear Reactor
+		Name: research-nuclearreactor-name
 		Duration: 200
 		Level: 1
 	Researchable@Engine:
 		Id: Engine
-		Name: Engine
+		Name: research-engine-name
 		Duration: 200
 		Level: 1
 	Researchable@NuclearEngine:
 		Id: NuclearEngine
-		Name: Nuclear Engine
+		Name: research-nuclearengine-name
 		Duration: 500
 		Level: 2
 	Researchable@RocketEngine:
 		Id: RocketEngine
-		Name: Rocket Engine
+		Name: research-rocketengine-name
 		Duration: 250
 		Level: 2
 	Researchable@Flying:
 		Id: Flying
-		Name: Flying
+		Name: research-flying-name
 		Duration: 1666
 		Level: 3
 	Researchable@HeavyRockets:
 		Id: HeavyRockets
-		Name: Heavy Rockets
+		Name: research-heavyrockets-name
 		Duration: 333
 		Level: 3
 	Researchable@FastRepairing:
 		Id: FastRepairing
-		Name: Fast Repairing
+		Name: research-fastrepairing-name
 		Duration: 500
 		Level: 4
 	Researchable@AiMine:
 		Id: AiMine
-		Name: AI Mine
+		Name: research-aimine-name
 		Duration: 500
 		Level: 4

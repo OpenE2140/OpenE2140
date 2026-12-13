@@ -1,7 +1,7 @@
 shared_buildings_research_center:
 	Inherits: ^CoreBuilding
 	Tooltip:
-		Name: Research Center
+		Name: actor-shared-buildings-research-center-name
 	Health:
 		HP: 800
 	Power:
@@ -36,19 +36,19 @@ shared_buildings_research_center:
 		RequiresCondition: !Transforming
 		PauseOnCondition: !Powered
 	Encyclopedia:
-		Category: Shared - Buildings
+		Category: actor-encyclopedia-category-shared-buildings
 		Order: 5
 		Animation: DATABASE/X05.FLC
-		Title: Research Center
-		Armor: None
-		Armament: None
-		Resistance: Medium
-		Description: The research center has a very important role. This is where research takes place, resulting in the construction of newer, even better weapons, vehicles and buildings which improve the technical level of the game. Research cannot be influenced from outside the research center and is not always successful.
+		Title: actor-shared-buildings-research-center-encyclopedia.title
+		Armor: actor-shared-buildings-research-center-encyclopedia.armor
+		Armament: actor-encyclopedia-armament-none
+		Resistance: actor-encyclopedia-resistance-medium
+		Description: actor-shared-buildings-research-center-encyclopedia.description
 
 shared_mcu_research_center:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Research Center
+		Name: actor-shared-mcu-research-center.name
 	Transforms:
 		IntoActor: shared_buildings_research_center
 	Valued:
@@ -59,6 +59,6 @@ shared_mcu_research_center:
 		BuildDuration: 100
 		BuildPaletteOrder: 70
 		Prerequisites: anypower
-		Description: Allows researching new technologies.
+		Description: actor-shared-mcu-research-center.description
 	WithTextDecoration:
 		Text: Research Center

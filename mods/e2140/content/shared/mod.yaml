@@ -64,3 +64,28 @@ Weapons:
 
 Voices:
 	e2140|content/shared/voices.yaml
+
+FluentMessages:
+	e2140|content/shared/fluent/rules.ftl
+	e2140|content/shared/aircrafts/heavy_lifter/strings.ftl
+	e2140|content/shared/buildings/air_base/strings.ftl
+	e2140|content/shared/buildings/mine/strings.ftl
+	e2140|content/shared/buildings/power_plant_upgraded/strings.ftl
+	e2140|content/shared/buildings/power_plant/strings.ftl
+	e2140|content/shared/buildings/refinery/strings.ftl
+	e2140|content/shared/buildings/research_center/strings.ftl
+	e2140|content/shared/buildings/shelter/strings.ftl
+	e2140|content/shared/buildings/water_base/strings.ftl
+	e2140|content/shared/buildings/water_base_dock/strings.ftl
+	e2140|content/shared/infantry/civil1/strings.ftl
+	e2140|content/shared/infantry/civil2/strings.ftl
+	e2140|content/shared/infantry/civil3/strings.ftl
+	e2140|content/shared/infantry/scientist/strings.ftl
+	e2140|content/shared/misc/crate/strings.ftl
+	e2140|content/shared/misc/gate/strings.ftl
+	e2140|content/shared/misc/landmine/strings.ftl
+	e2140|content/shared/misc/wall/strings.ftl
+	e2140|content/shared/misc/watermine/strings.ftl
+	e2140|content/shared/vehicles/bantha/strings.ftl
+	e2140|content/shared/vehicles/hcum/strings.ftl
+	e2140|content/shared/vehicles/mcu/strings.ftl

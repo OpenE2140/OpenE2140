@@ -1,7 +1,7 @@
 shared_buildings_air_base:
 	Inherits: ^CoreFactory
 	Tooltip:
-		Name: Air Base
+		Name: actor-shared-buildings-air-base-name
 	Health:
 		HP: 500
 	Power:
@@ -124,19 +124,19 @@ shared_buildings_air_base:
 		Sequence: helipad-right-lights
 		RequiresCondition: !Transforming && Powered
 	Encyclopedia:
-		Category: Shared - Buildings
+		Category: actor-encyclopedia-category-shared-buildings
 		Order: 6
 		Animation: DATABASE/X06.FLC
-		Title: Air Base
-		Armor: None
-		Armament: None
-		Resistance: Medium
-		Description: At the Air Base you can construct anything that flies. This building is principally there to control these objects, but is also used to supply fuel and ammunition, a process which takes place in the landing areas. Since all flying objects are constantly in touch with the Air Base, it is fully automated, requiring no personnel.
+		Title: actor-shared-buildings-air-base-encyclopedia.title
+		Armor: actor-shared-buildings-air-base-encyclopedia.armor
+		Armament: actor-encyclopedia-armament-none
+		Resistance: actor-encyclopedia-resistance-medium
+		Description: actor-shared-buildings-air-base-encyclopedia.description
 
 shared_mcu_air_base:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Air Base
+		Name: actor-shared-mcu-air-base.name
 	Transforms:
 		# Air Base has atypical footprint and needs customization to its construction process.
 		# Cell, at which the MCU deploys needs to be the same as bottom-right cell of core Air Base sprite.
@@ -150,6 +150,6 @@ shared_mcu_air_base:
 		BuildDuration: 113
 		BuildPaletteOrder: 90
 		Prerequisites: anypower, Flying
-		Description: Allows production of aircraft units.
+		Description: actor-shared-mcu-air-base.description
 	WithTextDecoration:
 		Text: Air Base

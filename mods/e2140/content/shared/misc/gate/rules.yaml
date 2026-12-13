@@ -1,7 +1,7 @@
 ^shared_buildings_gate:
 	Inherits: ^CoreVisibleActor
 	Tooltip:
-		Name: Gate
+		Name: meta-shared-buildings-gate-name
 	Health:
 		HP: 500
 	Building:

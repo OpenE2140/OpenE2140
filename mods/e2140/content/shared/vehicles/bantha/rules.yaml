@@ -4,7 +4,7 @@ shared_vehicles_bantha:
 	Voiced:
 		VoiceSet: EdVehicleVoice
 	Tooltip:
-		Name: BANTHA
+		Name: actor-shared-vehicles-bantha.name
 	Valued:
 		Cost: 400
 	Buildable:
@@ -12,7 +12,7 @@ shared_vehicles_bantha:
 		Queue: Building.UCS, Building.ED, Teleport.UCS
 		BuildDuration: 75
 		BuildPaletteOrder: 110
-		Description: Resource collector.
+		Description: actor-shared-vehicles-bantha.description
 	Selectable:
 		Bounds: 1040, 1056, 0, 0
 	Health:
@@ -44,21 +44,21 @@ shared_vehicles_bantha:
 		Range: 2c896
 	ActorAttackedNotification:
 		NotificationType: ResourceCollectorUnderAttack
-		TextNotification: Bantha under attack.
+		TextNotification: actor-shared-vehicles-bantha.actorattackednotification-text-notification
 		Notification: ResourceCollectorUnderAttack
 	SpawnActorOnDeath:
 		Actor: shared_vehicles_bantha_husk
 	Encyclopedia:
-		Category: Shared - Vehicles
+		Category: actor-shared-vehicles-bantha-encyclopedia.category
 		Order: 2
 		Animation: DATABASE/N02.FLC
-		Title: BANTHA - Transport Vehicle
-		Armor: Medium
-		Armament: None
-		Description: The BANTHA is a solid, heavy vehicle which is used to transport containers of raw materials from mine to refinery. It can only carry one container at a time. Once the BANTHA is shown the mine from which the raw materials need to be collected, it drives there and picks up the first container. It must then be shown the refinery to which it has to bring its load. All further containers are then collected from the mine and delivered to the refinery automatically.\n\nThe BANTHA is a vehicle with medium speed, medium armor-plating and is unarmed. However, its weight and construction enable it to simply run over the enemy's soldiers.
+		Title: actor-shared-vehicles-bantha-encyclopedia.title
+		Armor: actor-encyclopedia-armor-medium
+		Armament: actor-encyclopedia-armament-none
+		Description: actor-shared-vehicles-bantha-encyclopedia.description
 
 shared_vehicles_bantha_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskBurnsBigFire
 	Tooltip:
-		Name: Husk (BANTHA)
+		Name: actor-shared-vehicles-bantha-husk-name

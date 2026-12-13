@@ -1,7 +1,7 @@
 shared_buildings_mine:
 	Inherits: ^CoreBuilding
 	Tooltip:
-		Name: Mine
+		Name: actor-shared-buildings-mine-name
 	Health:
 		HP: 500
 	Power:
@@ -165,19 +165,19 @@ shared_buildings_mine:
 	GrantConditionOnDamageState:
 		Condition: damaged
 	Encyclopedia:
-		Category: Shared - Buildings
+		Category: actor-encyclopedia-category-shared-buildings
 		Order: 4
 		Animation: DATABASE/X04.FLC
-		Title: Mine
-		Armor: Cannot be damaged by normal firearms.
-		Armament: None
-		Resistance: Medium
-		Description: Resources are extracted from the depths of a mine. Mines are completely automated and do not require personnel. The extracted ores are placed in containers and transported to a refinery by either a BANTHA or a HEAVY LIFTER. Each container contains resources to the value of 200 Dollars. A mine can only be built in locations containing resources. You cannot build a mine anywhere else. If there are plenty of resources, you may have to build a new mine, if one stops producing. A mine can only extract resources in a certain area. When all the available resources have been extracted the mine shuts down.
+		Title: actor-shared-buildings-mine-encyclopedia.title
+		Armor: actor-shared-buildings-mine-encyclopedia.armor
+		Armament: actor-encyclopedia-armament-none
+		Resistance: actor-encyclopedia-resistance-medium
+		Description: actor-shared-buildings-mine-encyclopedia.description
 
 shared_mcu_mine:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Mine
+		Name: actor-shared-mcu-mine.name
 	Transforms:
 		IntoActor: shared_buildings_mine
 	# Mine has custom MCU deploy overlay.
@@ -192,6 +192,6 @@ shared_mcu_mine:
 		BuildDuration: 100
 		BuildPaletteOrder: 60
 		Prerequisites: anypower
-		Description: Place it at location with resources\nto extract raw materials from ground\nand package them into resource crates.\nUse Banthas or Heavy Lifters to load up the crates.
+		Description: actor-shared-mcu-mine.description
 	WithTextDecoration:
 		Text: Mine

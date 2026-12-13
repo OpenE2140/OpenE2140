@@ -1,7 +1,7 @@
 shared_buildings_water_base_dock:
 	Inherits: ^CoreConstruction
 	Tooltip:
-		Name: Water Base Dock
+		Name: actor-shared-buildings-water-base-dock-name
 	Health:
 		HP: 900
 	Power:

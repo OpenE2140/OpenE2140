@@ -5,7 +5,7 @@ shared_vehicles_hcum:
 	Voiced:
 		VoiceSet: EdVehicleVoice
 	Tooltip:
-		Name: HCU-M
+		Name: actor-shared-vehicles-hcum.name
 	Valued:
 		Cost: 800
 	Buildable:
@@ -14,7 +14,7 @@ shared_vehicles_hcum:
 		BuildDuration: 75
 		BuildPaletteOrder: 120
 		Prerequisites: FastRepairing
-		Description: Repairs ally vehicles.\nCan capture disabled vehicles.
+		Description: actor-shared-vehicles-hcum.description
 	Selectable:
 		Bounds: 832, 656, 0, 0
 	Health:
@@ -55,17 +55,17 @@ shared_vehicles_hcum:
 		SabotageCursor: repair
 		EnterCursor: repair
 	Encyclopedia:
-		Category: Shared - Vehicles
+		Category: actor-shared-vehicles-hcum-encyclopedia.category
 		Order: 3
 		Animation: DATABASE/N03.FLC
-		Title: HCU-M - Mobile Restoration Unit
-		Armor: Medium
-		Armament: None
-		Description: The HCU-M is the mobile version of the MCU restoration unit which is used to repair structures. The HCU-M is used to repair damaged vehicles and military units. It is controlled by the central computer.\n\nThe Eurasian Dynasty's troops use a modified version of the HCU-M. This version, controlled by the central computer, is able to restore the enemy's vehicles, which have either been damaged or immobilized by ionic weapons. These vehicles are reprogrammed for Eurasian purposes.
+		Title: actor-shared-vehicles-hcum-encyclopedia.title
+		Armor: actor-encyclopedia-armor-medium
+		Armament: actor-encyclopedia-armament-none
+		Description: actor-shared-vehicles-hcum-encyclopedia.description
 
 shared_vehicles_hcum_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskThrowsTurret
 	Inherits@3: ^HuskBurnsSmallFire
 	Tooltip:
-		Name: Husk (HCU-M)
+		Name: actor-shared-vehicles-hcum-husk-name

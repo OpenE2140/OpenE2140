@@ -1,7 +1,7 @@
 shared_buildings_shelter:
 	Inherits: ^CoreBuilding
 	Tooltip:
-		Name: Shelter
+		Name: actor-shared-buildings-shelter-name
 	Health:
 		HP: 2000
 	Building:
@@ -29,19 +29,19 @@ shared_buildings_shelter:
 		Palette:
 		RequiresCondition: !Transforming
 	Encyclopedia:
-		Category: Shared - Buildings
+		Category: actor-encyclopedia-category-shared-buildings
 		Order: 8
 		Animation: DATABASE/X08.FLC
-		Title: Shelter
-		Armor: Very thick; offers protection against almost anything that can be thrown at it.
-		Armament: None
-		Resistance: Very good
-		Description: The Shelter is a heavily fortified structure, the largest part of which is underground. The only part that can be seen is the entrance with a heavily armored sluice. There is enough room in a Shelter for up to 6 small vehicles or units, providing shelter if the enemy launches an attack. If the enemy has enough firepower to actually destroy the Shelter, then all units inside will be evacuated shortly before it is destroyed.
+		Title: actor-shared-buildings-shelter-encyclopedia.title
+		Armor: actor-shared-buildings-shelter-encyclopedia.armor
+		Armament: actor-encyclopedia-armament-none
+		Resistance: actor-shared-buildings-shelter-encyclopedia.resistance
+		Description: actor-shared-buildings-shelter-encyclopedia.description
 
 shared_mcu_shelter:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Shelter
+		Name: actor-shared-mcu-shelter.name
 	Transforms:
 		IntoActor: shared_buildings_shelter
 		Offset: 0,0
@@ -53,6 +53,6 @@ shared_mcu_shelter:
 		BuildDuration: 100
 		BuildPaletteOrder: 35
 		Prerequisites: NuclearReactor
-		Description: Shelters units.
+		Description: actor-shared-mcu-shelter.description
 	WithTextDecoration:
 		Text: Shelter

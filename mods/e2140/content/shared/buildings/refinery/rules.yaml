@@ -1,7 +1,7 @@
 shared_buildings_refinery:
 	Inherits: ^CoreBuilding
 	Tooltip:
-		Name: Refinery
+		Name: actor-shared-buildings-refinery-name
 	Health:
 		HP: 800
 	Power:
@@ -185,19 +185,19 @@ shared_buildings_refinery:
 		Sequences: chimney_smoke
 		RequiresCondition: !Transforming && Powered && damaged && ProcessingCrate
 	Encyclopedia:
-		Category: Shared - Buildings
+		Category: actor-encyclopedia-category-shared-buildings
 		Order: 3
 		Animation: DATABASE/X03.FLC
-		Title: Refinery
-		Armor: Cannot be damaged by normal firearms.
-		Armament: None
-		Resistance: Medium
-		Description: The refinery processes the raw materials excavated from the mines. The raw materials are then sold thereby improving the budget. Each container is filled with resources to the value of 200 Dollars.\n\nThe refinery is fully automated and does not require any personnel whatsoever.\n\nThe containers are brought to the refinery using either a BANTHA or HEAVY LIFTER. They load the containers onto a conveyer belt which transports the containers inside the refinery.
+		Title: actor-shared-buildings-refinery-encyclopedia.title
+		Armor: actor-shared-buildings-refinery-encyclopedia.armor
+		Armament: actor-encyclopedia-armament-none
+		Resistance: actor-encyclopedia-resistance-medium
+		Description: actor-shared-buildings-refinery-encyclopedia.description
 
 shared_mcu_refinery:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Refinery
+		Name: actor-shared-mcu-refinery.name
 	Transforms:
 		IntoActor: shared_buildings_refinery
 	Valued:
@@ -208,6 +208,6 @@ shared_mcu_refinery:
 		BuildDuration: 100
 		BuildPaletteOrder: 50
 		Prerequisites: anypower
-		Description: Processes the raw materials extracted from the mines.\nUse Banthas or Heavy Lifters to deliver crates.
+		Description: actor-shared-mcu-refinery.description
 	WithTextDecoration:
 		Text: Refinery

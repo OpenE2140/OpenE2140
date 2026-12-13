@@ -1,7 +1,7 @@
 shared_buildings_wall:
 	Inherits: ^CoreVisibleActor
 	Tooltip:
-		Name: Wall
+		Name: actor-shared-buildings-wall-name
 	Health:
 		HP: 100
 	Building:
@@ -39,11 +39,11 @@ shared_buildings_wall:
 	-HiddenUnderFog:
 	FrozenUnderFog:
 	Encyclopedia:
-		Category: Shared - Buildings
+		Category: actor-encyclopedia-category-shared-buildings
 		Order: 25
 		Animation: content/shared/misc/wall/wall_wireframe.png
-		Title: Wall
-		Armor: Terrible
-		Armament: None
-		Resistance: Questionable
-		Description: Walls are very basic defense structures that block bullets. They can be constructed by miner vehicles.
+		Title: actor-shared-buildings-wall-encyclopedia.title
+		Armor: actor-shared-buildings-wall-encyclopedia.armor
+		Armament: actor-encyclopedia-armament-none
+		Resistance: actor-shared-buildings-wall-encyclopedia.resistance
+		Description: actor-shared-buildings-wall-encyclopedia.description

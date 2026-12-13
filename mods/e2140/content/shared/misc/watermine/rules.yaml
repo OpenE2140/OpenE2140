@@ -22,7 +22,7 @@ shared_misc_watermine:
 		DetectionTypes: WaterMine
 		InitialDelay: 0
 	Tooltip:
-		Name: Water Mine
+		Name: actor-shared-misc-watermine-name
 	Targetable:
 		TargetTypes: Ship
 	Immobile:

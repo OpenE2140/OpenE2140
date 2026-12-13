@@ -22,7 +22,7 @@ shared_misc_landmine:
 		DetectionTypes: LandMine
 		InitialDelay: 0
 	Tooltip:
-		Name: Land Mine
+		Name: actor-shared-misc-landmine-name
 	Targetable:
 		TargetTypes: Ground, Mine
 	Immobile:

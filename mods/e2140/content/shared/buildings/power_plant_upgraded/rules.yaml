@@ -1,7 +1,7 @@
 shared_buildings_power_plant_upgraded:
 	Inherits: ^CoreBuilding
 	Tooltip:
-		Name: Power Plant Upgraded
+		Name: actor-shared-buildings-power-plant-upgraded-name
 	Health:
 		HP: 1000
 	Power:
@@ -73,7 +73,7 @@ shared_buildings_power_plant_upgraded:
 shared_mcu_power_plant_upgraded:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Power Plant Upgr.
+		Name: actor-shared-mcu-power-plant-upgraded.name
 	Transforms:
 		IntoActor: shared_buildings_power_plant_upgraded
 	Valued:
@@ -84,6 +84,6 @@ shared_mcu_power_plant_upgraded:
 		BuildDuration: 138
 		BuildPaletteOrder: 10
 		Prerequisites: NuclearReactor
-		Description: Provides more power.
+		Description: actor-shared-mcu-power-plant-upgraded.description
 	WithTextDecoration:
 		Text: Power Plant Upgr.

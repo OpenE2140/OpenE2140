@@ -1,7 +1,7 @@
 shared_buildings_water_base:
 	Inherits: ^CoreBuilding
 	Tooltip:
-		Name: Water Base
+		Name: actor-shared-buildings-water-base-name
 	Health:
 		HP: 900
 	# Power is defined on the dock actor, the main building's power is just faked.
@@ -87,19 +87,19 @@ shared_buildings_water_base:
 		Offset: 0,-16,0
 		RequiresCondition: !Transforming && damaged
 	Encyclopedia:
-		Category: Shared - Buildings
+		Category: actor-encyclopedia-category-shared-buildings
 		Order: 7
 		Animation: DATABASE/X07.FLC
-		Title: Harbor & Dockyard
-		Armor: Medium
-		Armament: None
-		Resistance: Very good
-		Description: The WATER BASE is where ships and boats are built.\n\nIt consists of control center and dockyard plus a launching dock. A WATER BASE can only be built at the water’s edge, and requires enough space for the lock from which to launch the vessels.
+		Title: actor-shared-buildings-water-base-encyclopedia.title
+		Armor: actor-encyclopedia-armor-medium
+		Armament: actor-encyclopedia-armament-none
+		Resistance: actor-shared-buildings-water-base-encyclopedia.resistance
+		Description: actor-shared-buildings-water-base-encyclopedia.description
 
 shared_mcu_water_base:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Water Base
+		Name: actor-shared-mcu-water-base.name
 	-Transforms:
 	WaterBaseTransforms:
 		IntoActor: shared_buildings_water_base
@@ -119,6 +119,6 @@ shared_mcu_water_base:
 		BuildPaletteOrder: 80
 		# Water Base requires either Heavy Tech (UCS) or Tech House (ED)
 		Prerequisites: Engine, VehicleFactory
-		Description: Allows production of naval units.
+		Description: actor-shared-mcu-water-base.description
 	WithTextDecoration:
 		Text: Water Base

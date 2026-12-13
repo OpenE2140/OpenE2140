@@ -47,20 +47,20 @@ shared_mcu:
 	Inherits@1: ^CoreVehicle
 	-MapEditorData:
 	Tooltip:
-		Name: MCU
+		Name: actor-shared-mcu-name
 	Health:
 		HP: 1000
 	Encyclopedia:
-		Category: Shared - Vehicles
+		Category: actor-shared-mcu-encyclopedia.category
 		Order: 1
 		Animation: DATABASE/N01.FLC
-		Title: MCU (Meta Construction Unit)
-		Armor: Thick
-		Armament: None
-		Description: The MCU is a heavy vehicle which is used to construct all types of structures. However, the type of structure the MCU can construct must first be defined and cannot be changed.\n\nThe MCU is a large, heavy, slow-moving vehicle, which is very difficult to navigate. It does, however, have thick armour-plating, making up for its weaknesses should the enemy launch a small attack. Bear in mind, however, that the MCU is unarmed.
+		Title: actor-shared-mcu-encyclopedia.title
+		Armor: actor-shared-mcu-encyclopedia.armor
+		Armament: actor-encyclopedia-armament-none
+		Description: actor-shared-mcu-encyclopedia.description
 
 shared_mcu_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskBurnsBigFire
 	Tooltip:
-		Name: Husk (MCU)
+		Name: actor-shared-mcu-husk-name

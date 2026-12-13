@@ -3,7 +3,7 @@ shared_infantry_scientist:
 	Inherits@2: ^HealedByBio
 	Inherits@3: ^VulnerableToRadiation
 	Tooltip:
-		Name: Scientist
+		Name: actor-shared-infantry-scientist-name
 	Valued:
 		Cost: 50
 	Health:

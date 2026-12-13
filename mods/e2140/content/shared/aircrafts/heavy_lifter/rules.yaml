@@ -4,7 +4,7 @@ shared_aircrafts_heavy_lifter:
 	Voiced:
 		VoiceSet: UcsVehicleVoice
 	Tooltip:
-		Name: Heavy Lifter
+		Name: actor-shared-aircrafts-heavy-lifter.name
 	Valued:
 		Cost: 800
 	Buildable:
@@ -13,7 +13,7 @@ shared_aircrafts_heavy_lifter:
 		BuildDuration: 75
 		BuildPaletteOrder: 130
 		Prerequisites: Flying, shared_buildings_air_base
-		Description: Resource collector.\nFlies.
+		Description: actor-shared-aircrafts-heavy-lifter.description
 	Selectable:
 		Bounds: 992, 848, 0, 0
 	Health:
@@ -62,7 +62,7 @@ shared_aircrafts_heavy_lifter:
 		Sound: 31.smp
 	ActorAttackedNotification:
 		NotificationType: ResourceCollectorUnderAttack
-		TextNotification: Heavy Lifter under attack.
+		TextNotification: actor-shared-aircrafts-heavy-lifter.actorattackednotification-text-notification
 		Notification: ResourceCollectorUnderAttack
 	SpawnActorOnDeath:
 		Actor: shared_aircrafts_heavy_lifter_falling_husk
@@ -71,18 +71,18 @@ shared_aircrafts_heavy_lifter:
 		Actor: shared_aircrafts_heavy_lifter_husk
 		RequiresCondition: !airborne
 	Encyclopedia:
-		Category: Shared - Aircraft
+		Category: actor-encyclopedia-category-shared-aircraft
 		Order: 1
 		Animation: DATABASE/N04.FLC
-		Title: Heavy Lifter - Heavy Air-Transport Unit
-		Armor: Medium
-		Armament: None
-		Description: The Heavy Lifter is a heavy, flying transporter used, (like the BANTHA), to transport raw materials from mine to refinery. Since it can fly it is extremely useful in transporting resources over long distances or mountainous terrain. The Heavy Lifter is very maneuverable, allowing it to be loaded and unloaded quickly.\n\nDespite being expensive and slow, it is very useful in situations where a BANTHA is either very slow or cannot be used at all.
+		Title: actor-shared-aircrafts-heavy-lifter-encyclopedia.title
+		Armor: actor-encyclopedia-armor-medium
+		Armament: actor-encyclopedia-armament-none
+		Description: actor-shared-aircrafts-heavy-lifter-encyclopedia.description
 
 shared_aircrafts_heavy_lifter_falling_husk:
 	Inherits: ^CoreAircraftFallingHusk
 	Tooltip:
-		Name: Heavy Lifter
+		Name: actor-shared-aircrafts-heavy-lifter-falling-husk-name
 	RevealsShroud:
 		Range: 2c896
 	RenderSprites:
@@ -92,4 +92,4 @@ shared_aircrafts_heavy_lifter_husk:
 	Inherits@1: ^Husk
 	Inherits@2: ^HuskBurnsBigFire
 	Tooltip:
-		Name: Husk (Heavy Lifter)
+		Name: actor-shared-aircrafts-heavy-lifter-husk-name

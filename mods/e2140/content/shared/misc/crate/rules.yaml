@@ -4,7 +4,7 @@ crate:
 		Type: Circle
 			Radius: 512
 	Tooltip:
-		Name: Resource Crate
+		Name: actor-crate-name
 	Health:
 		HP: 150
 	ResourceCrate:

@@ -1,7 +1,7 @@
 shared_buildings_power_plant:
 	Inherits: ^CoreBuilding
 	Tooltip:
-		Name: Power Plant
+		Name: actor-shared-buildings-power-plant-name
 	Health:
 		HP: 1000
 	Power:
@@ -60,21 +60,21 @@ shared_buildings_power_plant:
 		Offset: -512,155,0
 		RequiresCondition: !Transforming && Powered
 	Encyclopedia:
-		Category: Shared - Buildings
+		Category: actor-encyclopedia-category-shared-buildings
 		Order: 1
 		Animation: DATABASE/X01.FLC
-		Title: Power Plant
-		Armor: None
-		Armament: None
-		Resistance: Medium
-		Description: The nuclear power plant is built in modules. Two further modules, each generating 500 energy units, can be added at any time.\n\nThe power plant itself generates 2000 energy units. The nuclear power plant is used to supply structures which are unable to generate energy themselves. Structures which have no energy are not active. They cannot construct anything and their defense systems are unusable.\n\nThe destruction of a nuclear power plant has serious consequences for the direct environment. Due to atomic contamination, any unit which remains in the building for too long will be destroyed. The contamination will overload the generators of most vehicles, eventually destroying them.
+		Title: actor-shared-buildings-power-plant-encyclopedia.title
+		Armor: actor-shared-buildings-power-plant-encyclopedia.armor
+		Armament: actor-encyclopedia-armament-none
+		Resistance: actor-encyclopedia-resistance-medium
+		Description: actor-shared-buildings-power-plant-encyclopedia.description
 		#TODO Price += 500 for each module
 		#TODO Energy supplied += 500 energy units per module
 
 shared_mcu_power_plant:
 	Inherits@1: ^SharedVehicleMcu
 	Tooltip:
-		Name: Mobile Power Plant
+		Name: actor-shared-mcu-power-plant.name
 	Transforms:
 		IntoActor: shared_buildings_power_plant
 	Valued:
@@ -84,7 +84,7 @@ shared_mcu_power_plant:
 		Queue: Building.UCS, Building.ED
 		BuildDuration: 138
 		BuildPaletteOrder: 10
-		Description: Provides power.
+		Description: actor-shared-mcu-power-plant.description
 	WithTextDecoration:
 		Text: Power Plant
 

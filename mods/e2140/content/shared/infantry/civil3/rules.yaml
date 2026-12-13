@@ -4,7 +4,7 @@ shared_infantry_civil3:
 	Inherits@3: ^VulnerableToRadiation
 	Inherits@4: ^CoreArmedSelfInfantry
 	Tooltip:
-		Name: Civilian
+		Name: actor-shared-infantry-civil3-name
 	Valued:
 		Cost: 50
 	Health:
