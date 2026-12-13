@@ -212,7 +212,7 @@ public class EncyclopediaLogic : ChromeLogic
 		// If there are multiple "default" factions, pick world actor's owner, so the actor in the preview would have neutral color.
 		var factions = this.GetProducingFactions(mcu ?? actor).ToArray();
 
-		var player = (factions.Length == 1 ? this.world.Players.FirstOrDefault(p => p.Faction.InternalName == factions[0]) : null)
+		var player = (factions.Length == 1 ? this.world.Players.FirstOrDefault(p => !p.NonCombatant && p.Faction.InternalName == factions[0]) : null)
 			?? this.world.WorldActor.Owner;
 
 		var typeDictionary = new TypeDictionary { new OwnerInit(player), new FactionInit(player.Faction.InternalName) };
