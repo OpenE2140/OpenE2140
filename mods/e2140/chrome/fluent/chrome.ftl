@@ -64,3 +64,6 @@ button-custom-commands-build-wall =
 
 # main-menu.yaml
 label-main-menu-title = OpenE2140
+
+## SupportPowerTimerWidget
+support-power-timer = { $player }'s { $support-power }: { $time }
