@@ -44,7 +44,7 @@ shared_buildings_water_base:
 	BuildingCrewEntrance@West2:
 		EntryCell: 2,0
 		Priority: 1
-
+	
 	# Northern row entrances
 	BuildingCrewEntrance@North1:
 		EntryCell: -1,-1

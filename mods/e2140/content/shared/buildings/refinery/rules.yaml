@@ -26,7 +26,7 @@ shared_buildings_refinery:
 		RequiresCondition: !Transforming
 		PauseOnCondition: !Powered
 		DelayCrateProcessing: 66
-
+	
 	AircraftConveyorBeltDock@HeavyLifter:
 		RequiresCondition: !Transforming
 		
