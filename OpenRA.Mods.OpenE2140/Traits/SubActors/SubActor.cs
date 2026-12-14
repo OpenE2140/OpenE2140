@@ -56,7 +56,7 @@ public class SubActorInfo : TraitInfo, IFacingInfo, IOccupySpaceInfo, IEditorAct
 	}
 }
 
-public class SubActor : ISubActor, IFacing, IOccupySpace, ITick, INotifyAddedToWorld, INotifyRemovedFromWorld
+public class SubActor : ISubActor, IFacing, IOccupySpace, ITick, INotifyAddedToWorld, INotifyRemovedFromWorld, ISync
 {
 	private Actor? parentActor;
 	private IFacing? parentFacing;
