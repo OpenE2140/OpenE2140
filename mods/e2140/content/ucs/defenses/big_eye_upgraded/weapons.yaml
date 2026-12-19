@@ -16,7 +16,7 @@ ucs_defenses_big_eye_upgraded:
 		Shadow: False
 	Warhead@Damage: SpreadDamage
 		Spread: 128
-		Damage: 20
+		Damage: 60
 		DamageTypes: Explosion
 		ValidTargets: Ground, Ship
 	Warhead@Effect: CreateEffect

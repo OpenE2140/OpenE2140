@@ -32,6 +32,6 @@ Player:
 	Researchable@PlasmaWeapons:
 		Id: PlasmaWeapons
 		Name: Plasma Weapons
-		Duration: 20000
+		Duration: 7500
 		Level: 5
 		Factions: ucs
