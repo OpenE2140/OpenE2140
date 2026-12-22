@@ -112,11 +112,11 @@ public class ResearchTooltipLogic : ChromeLogic
 			}
 
 			// Description
-			descLabel.Visible = researchable.Info.Description != string.Empty;
+			descLabel.Visible = !string.IsNullOrEmpty(researchable.Info.Description);
 
 			if (descLabel.Visible)
 			{
-				descLabel.Text = researchable.Info.Description.Replace("\\n", "\n");
+				descLabel.Text = researchable.Info.Description!.Replace("\\n", "\n");
 
 				var descSize = descFont.Measure(descLabel.Text);
 				descLabel.Bounds = new WidgetBounds(x, y, descSize.X, descSize.Y);
