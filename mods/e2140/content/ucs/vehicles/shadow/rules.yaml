@@ -26,11 +26,10 @@ ucs_vehicles_shadow:
 	# When Shadow is loaded into WTP 100/WTRN, cloaking ability of Shadow gets broken in many situations.
 	# Therefore the transporter takes over the cloaking ability and Shadow's needs to be disabled.
 	ProximityExternalCondition:
-		RequiresCondition: !LoadedAsPassenger
+		RequiresCondition: !LoadedAsPassenger && !VehicleDisabled
 		Condition: shadowcloak
 		Range: 4c896
 		AffectsParent: true
-		RequiresCondition: !VehicleDisabled
 	SpawnActorOnDeath:
 		Actor: ucs_vehicles_shadow_husk
 	# Don't count SHADOW as army in the player statistics.
