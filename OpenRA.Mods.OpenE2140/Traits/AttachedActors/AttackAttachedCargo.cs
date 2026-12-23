@@ -46,7 +46,7 @@ public class AttackAttachedCargo : AttackFollow, INotifyPassengerEntered, INotif
 
 	void INotifyPassengerEntered.OnPassengerEntered(Actor self, Actor passenger)
 	{
-		// TODO: multiple AttackBases?
+		// TODO: multiple AttackBases? Engine (mainly AutoTarget) does not properly support them (yet), so there's no point.
 		var ab = passenger.TraitsImplementing<AttackBase>().FirstOrDefault();
 		if (ab != null)
 			this.paxAttackBases[passenger] = ab;
@@ -67,7 +67,7 @@ public class AttackAttachedCargo : AttackFollow, INotifyPassengerEntered, INotif
 
 	void INotifyPassengerExited.OnPassengerExited(Actor self, Actor passenger)
 	{
-		// TODO: multiple AttackBases?
+		// TODO: multiple AttackBases? Engine (mainly AutoTarget) does not properly support them (yet), so there's no point.
 		this.paxAttackBases.Remove(passenger);
 
 		this.paxAutoTargets.Remove(passenger);
@@ -87,23 +87,49 @@ public class AttackAttachedCargo : AttackFollow, INotifyPassengerEntered, INotif
 		if (target.Type == TargetType.Invalid)
 			return false;
 
-		// TODO: AttackFrontals need to face target, transporter needs to turn to it to be able to attack it.
+		// Currently, it's enough that just one AttackBase can attack.
+		foreach (var (actor, ab) in this.paxAttackBases)
+		{
+			if (!target.IsValidFor(actor))
+				continue;
 
-		return base.CanAttack(self, target);
+			if (!ab.HasAnyValidWeapons(target))
+				continue;
+
+			if (ab is AttackFrontal af)
+			{
+				if (af.TargetInFiringArc(actor, target, af.Info.FacingTolerance))
+					return true;
+			}
+			else if (ab is AttackFollow)
+			{
+				if (ab.IsTraitDisabled || ab.IsTraitPaused)
+					return false;
+
+				if (!target.IsValidFor(self))
+					return false;
+
+				if (!ab.HasAnyValidWeapons(target, reloadingIsInvalid: true))
+					return false;
+
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	public override void DoAttack(Actor self, in Target target)
 	{
 		if (!this.CanAttack(self, target))
-		{
 			return;
-		}
 
 		foreach (var (actor, ab) in this.paxAttackBases)
 		{
 			if (ab is AttackFrontal)
 			{
-				ab.DoAttack(actor, target);
+				foreach (var a in ab.Armaments)
+					a.CheckFire(self, this.facing, target);
 			}
 		}
 	}
@@ -142,7 +168,7 @@ public class AttackAttachedCargo : AttackFollow, INotifyPassengerEntered, INotif
 	public override Activity GetAttackActivity(
 		Actor self, AttackSource source, in Target newTarget, bool allowMove, bool forceAttack, Color? targetLineColor = null)
 	{
-		var parentActivity = new AttackFollowAttackActivity(this.paxAttackBases, newTarget, forceAttack);
+		var parentActivity = new AttackFollowAttackActivity(self, this.paxAttackBases, newTarget, forceAttack);
 
 		return parentActivity.WithChild(base.GetAttackActivity(self, source, newTarget, allowMove, forceAttack, targetLineColor));
 	}
@@ -150,14 +176,23 @@ public class AttackAttachedCargo : AttackFollow, INotifyPassengerEntered, INotif
 	private class AttackFollowAttackActivity : Activity
 	{
 		private readonly Dictionary<Actor, AttackBase> paxAttackBases;
+		private readonly Dictionary<Actor, AttackFollow> followAttacks;
+		private readonly Dictionary<Actor, AttackFrontal> frontalAttacks;
+		private readonly IFacing? facing;
 		private readonly bool forceAttack;
 		private readonly Target target;
 
-		public AttackFollowAttackActivity(Dictionary<Actor, AttackBase> paxAttackBases, in Target target, bool forceAttack)
+
+		public AttackFollowAttackActivity(Actor self, Dictionary<Actor, AttackBase> paxAttackBases, in Target target, bool forceAttack)
 		{
 			this.paxAttackBases = paxAttackBases;
 			this.target = target;
 			this.forceAttack = forceAttack;
+			this.facing = self.TraitOrDefault<IFacing>();
+			this.followAttacks = paxAttackBases.Where(p => p.Value is AttackFollow).ToDictionary(p => p.Key, p => (AttackFollow)p.Value);
+			this.frontalAttacks = paxAttackBases.Where(p => p.Value is AttackFrontal).ToDictionary(p => p.Key, p => (AttackFrontal)p.Value);
+
+			this.ChildHasPriority = false;
 		}
 
 		protected override void OnFirstRun(Actor self)
@@ -168,27 +203,98 @@ public class AttackAttachedCargo : AttackFollow, INotifyPassengerEntered, INotif
 				return;
 			}
 
-			this.UpdateRequestedTarget();
+			foreach (var attack in this.followAttacks.Values)
+			{
+				if (attack.RequestedTarget != this.target)
+				{
+					attack.SetRequestedTarget(this.target, this.forceAttack);
+				}
+			}
+
+			// Since attached AttackFrontal actors cannot move nor turn, they don't need custom attack activity.
+			// The reason is that the only action such actors can do, is just fire (thus simply calling Armaments in AttackAttachedCargo.DoAttack is sufficient).
 		}
 
-		private void UpdateRequestedTarget()
+		public override bool Tick(Actor self)
 		{
-			foreach (var ab in this.paxAttackBases.Values)
+			if (!this.IsCanceling && !this.paxAttackBases.Values.Any(attack => attack.ChooseArmamentsForTarget(this.target, this.forceAttack).Any()))
+				this.Cancel(self, true);
+
+			if (this.TickChild(self))
+				return true;
+
+			if (this.IsCanceling)
+				return true;
+
+			foreach (var (actor, attack) in this.frontalAttacks)
 			{
-				if (ab is AttackFollow attackFollow && attackFollow.RequestedTarget != this.target)
+				if (attack.IsTraitDisabled || attack.IsTraitPaused)
+					continue;
+
+				// Continue with next AttackFrontal once none of the weapons are effective against it
+				var armaments = attack.ChooseArmamentsForTarget(this.target, this.forceAttack).ToList();
+				if (armaments.Count == 0)
+					continue;
+
+				// Update ranges. Exclude paused armaments except when ALL weapons are paused
+				// (e.g. out of ammo), in which case use the paused, valid weapon with highest range.
+				WDist minRange;
+				WDist maxRange;
+
+				var activeArmaments = armaments.Where(x => !x.IsTraitPaused).ToList();
+				if (activeArmaments.Count != 0)
 				{
-					attackFollow.SetRequestedTarget(this.target, this.forceAttack);
+					minRange = activeArmaments.Max(a => a.Weapon.MinRange);
+					maxRange = activeArmaments.Min(a => a.MaxRange());
 				}
+				else
+				{
+					minRange = WDist.Zero;
+					maxRange = armaments.Max(a => a.MaxRange());
+				}
+
+				var pos = self.CenterPosition;
+				if (!this.target.IsInRange(pos, maxRange)
+					|| (minRange.Length != 0 && this.target.IsInRange(pos, minRange)))
+				{
+					// Target is out of range, that needs to be handled by attack activity of base AttackFollow trait.
+					continue;
+				}
+
+				if (this.facing != null && !attack.TargetInFiringArc(self, this.target, attack.Info.FacingTolerance))
+				{
+					// Don't queue a Turn activity: Executing a child takes an additional tick during which the target may have moved again.
+					this.facing.Facing = Util.TickFacing(this.facing.Facing, (attack.GetTargetPosition(pos, this.target) - pos).Yaw, this.facing.TurnSpeed);
+
+					// Attacking itself is performed in AttackAttachedCargo.DoAttack() (by calling armaments).
+					// Final firing arc check is AttackAttachedCargo.CanAttack().
+				}
+			}
+
+			return false;
+		}
+
+		public override void Cancel(Actor self, bool keepQueue = false)
+		{
+			base.Cancel(self, keepQueue);
+
+			foreach (var (actor, _) in this.paxAttackBases)
+			{
+				actor.CurrentActivity?.ActivitiesImplementing<Activity>().FirstOrDefault()?.Cancel(actor);
 			}
 		}
 
 		protected override void OnLastRun(Actor self)
 		{
-			foreach (var ab in this.paxAttackBases.Values)
+			foreach (var (actor, ab) in this.paxAttackBases)
 			{
 				if (ab is AttackFollow attackFollow)
 				{
 					attackFollow.ClearRequestedTarget();
+				}
+				else
+				{
+					actor.CurrentActivity?.ActivitiesImplementing<Activity>().FirstOrDefault()?.Cancel(actor);
 				}
 			}
 		}
