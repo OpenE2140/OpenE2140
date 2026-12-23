@@ -18,6 +18,9 @@ ed_vehicles_screamer:
 		HP: 300
 	Mobile:
 		Speed: 90
+	Passenger:
+		CargoConditions:
+			ed_vehicles_screamer: LoadedAsPassenger
 	RevealsShroud:
 		Range: 4c896
 	WithIdleOverlay:
@@ -30,7 +33,8 @@ ed_vehicles_screamer:
 		Condition: VehicleInterfered
 		ValidRelationships: Enemy
 		Range: 4c896
-		RequiresCondition: !VehicleDisabled
+		# RequiresCondition: !VehicleDisabled
+		RequiresCondition: !LoadedAsPassenger && !VehicleDisabled
 	SpawnActorOnDeath:
 		Actor: ed_vehicles_screamer_husk
 	# Don't count SCREAMER as army in the player statistics.
