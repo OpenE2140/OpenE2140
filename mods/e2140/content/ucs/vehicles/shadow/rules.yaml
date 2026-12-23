@@ -18,6 +18,12 @@ ucs_vehicles_shadow:
 		HP: 200
 	Mobile:
 		Speed: 90
+	# Hack to make Guard trait work for non-combatant (Guard requires AutoTarget and Attack* trait)
+	AutoTarget:
+		EnableStances: false
+		InitialStance: Defend
+		InitialStanceAI: Defend
+	AttackOmni:
 	RevealsShroud:
 		Range: 4c896
 	ProximityExternalCondition:
