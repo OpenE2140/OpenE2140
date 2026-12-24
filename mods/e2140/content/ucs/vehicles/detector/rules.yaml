@@ -23,7 +23,7 @@ ucs_vehicles_detector:
 		Speed: 90
 	RevealsShroud:
 		Range: 4c896
-	Passenger:
+	AttachedPassenger:
 		CargoConditions:
 			ucs_vehicles_wtp_100: LoadedAsPassenger
 	DetectCloaked:

@@ -26,7 +26,7 @@ ucs_vehicles_shadow:
 	AttackOmni:
 	RevealsShroud:
 		Range: 4c896
-	Passenger:
+	AttachedPassenger:
 		CargoConditions:
 			ucs_vehicles_wtp_100: LoadedAsPassenger
 	# When Shadow is loaded into WTP 100/WTRN, cloaking ability of Shadow gets broken in many situations.

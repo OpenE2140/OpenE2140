@@ -24,7 +24,7 @@ ed_vehicles_screamer:
 		InitialStance: Defend
 		InitialStanceAI: Defend
 	AttackOmni:
-	Passenger:
+	AttachedPassenger:
 		CargoConditions:
 			ed_vehicles_screamer: LoadedAsPassenger
 	RevealsShroud:

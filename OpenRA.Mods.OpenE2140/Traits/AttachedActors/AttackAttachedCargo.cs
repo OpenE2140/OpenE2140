@@ -24,6 +24,7 @@ public class AttackAttachedCargo : AttackFollow, INotifyPassengerEntered, INotif
 	private readonly Dictionary<Actor, AutoTarget> paxAutoTargets = [];
 	private UnitStance? oldUnitStance;
 	private AutoTarget? autoTarget;
+	private AttachedCargo? attachedCargo;
 
 	private INotifyAttack[] notifyAttacks = [];
 
@@ -37,6 +38,7 @@ public class AttackAttachedCargo : AttackFollow, INotifyPassengerEntered, INotif
 		this.notifyAttacks = self.TraitsImplementing<INotifyAttack>().ToArray();
 		this.autoTarget = self.TraitOrDefault<AutoTarget>();
 		this.oldUnitStance = this.autoTarget?.Stance;
+		this.attachedCargo = self.TraitOrDefault<AttachedCargo>();
 		base.Created(self);
 	}
 
@@ -47,6 +49,9 @@ public class AttackAttachedCargo : AttackFollow, INotifyPassengerEntered, INotif
 
 	void INotifyPassengerEntered.OnPassengerEntered(Actor self, Actor passenger)
 	{
+		if (this.attachedCargo != null && !this.attachedCargo.IsAttachedPassenger(passenger))
+			return;
+
 		// TODO: multiple AttackBases? Engine (mainly AutoTarget) does not properly support them (yet), so there's no point.
 		var ab = passenger.TraitsImplementing<AttackBase>().FirstOrDefault();
 		if (ab != null)

@@ -69,7 +69,8 @@ ucs_vehicles_wtp_100:
 		Margin: 5,10
 		Position: TopLeft
 		RequiresSelection: true
-	-Passenger:
+	# No nesting: WTP 100 cannot enter any other Cargo-type transporter.
+	-AttachedPassenger:
 	Encyclopedia:
 		Category: actor-encyclopedia-category-ucs-vehicles
 		Order: 12

@@ -31,6 +31,9 @@ public class RevealsShroud : Common.Traits.RevealsShroud, INotifyPassengerEntere
 
 	void INotifyPassengerEntered.OnPassengerEntered(Actor self, Actor passenger)
 	{
+		if (this.attachedCargo != null && !this.attachedCargo.IsAttachedPassenger(passenger))
+			return;
+
 		var maxRange = passenger.TraitsImplementing<AffectsShroud>().Max(a => a.Range.Length);
 		if (this.attachedCargo != null)
 		{
@@ -67,7 +70,7 @@ public class RevealsShroud : Common.Traits.RevealsShroud, INotifyPassengerEntere
 			return 0;
 
 		var maxRange = 0;
-		foreach (var passenger in this.attachedCargo.Passengers.Where(p => !p.Disposed))
+		foreach (var passenger in this.attachedCargo.AttachedPassengers.Where(p => !p.Disposed))
 		{
 			foreach (var affectsShroud in passenger.TraitsImplementing<AffectsShroud>())
 			{

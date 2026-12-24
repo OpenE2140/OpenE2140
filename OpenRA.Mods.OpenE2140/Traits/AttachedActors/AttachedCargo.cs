@@ -56,12 +56,16 @@ public class AttachedCargo : Cargo, IRender, ITick, INotifyPassengerEntered, INo
 		this.hasExternalCondition = this.externalConditionExpression?.Evaluate(conditions);
 	}
 
+	public bool IsAttachedPassenger(Actor passenger) => passenger.Info.HasTraitInfo<AttachedPassengerInfo>();
+
+	public IEnumerable<Actor> AttachedPassengers => this.Passengers.Where(this.IsAttachedPassenger);
+
 	void ITick.Tick(Actor self)
 	{
 		var mobileType = typeof(Mobile);
 		var actorType = typeof(Actor);
 
-		foreach (var passenger in this.Passengers)
+		foreach (var passenger in this.AttachedPassengers)
 		{
 			foreach (var mobile in passenger.TraitsImplementing<Mobile>())
 			{
@@ -93,6 +97,9 @@ public class AttachedCargo : Cargo, IRender, ITick, INotifyPassengerEntered, INo
 
 	void INotifyPassengerEntered.OnPassengerEntered(Actor self, Actor passenger)
 	{
+		if (!this.IsAttachedPassenger(passenger))
+			return;
+
 		var pecPassenger = passenger.TraitOrDefault<ProximityExternalCondition>()?.Info.Condition;
 		var pecCargo = self.TraitOrDefault<ProximityExternalCondition>()?.Info.Condition;
 
@@ -110,6 +117,9 @@ public class AttachedCargo : Cargo, IRender, ITick, INotifyPassengerEntered, INo
 
 	void INotifyPassengerExited.OnPassengerExited(Actor self, Actor passenger)
 	{
+		if (!this.IsAttachedPassenger(passenger))
+			return;
+
 		var pecPassenger = passenger.TraitOrDefault<ProximityExternalCondition>()?.Info.Condition;
 		var pecCargo = this.proximityExternalCondition?.Info.Condition;
 		if (!string.IsNullOrEmpty(pecCargo) && (pecPassenger == pecCargo || this.hasExternalCondition == true))
@@ -135,10 +145,12 @@ public class AttachedCargo : Cargo, IRender, ITick, INotifyPassengerEntered, INo
 	{
 		var result = new List<IRenderable>();
 
-		foreach (var passenger in this.Passengers)
+		foreach (var passenger in this.AttachedPassengers)
+		{
 			foreach (var render in passenger.TraitsImplementing<IRender>())
 				foreach (var renderable in render.Render(passenger, wr))
 					result.Add(renderable.WithZOffset(renderable.ZOffset + this.info.ZOffset));
+		}
 
 		return result;
 	}
@@ -147,9 +159,11 @@ public class AttachedCargo : Cargo, IRender, ITick, INotifyPassengerEntered, INo
 	{
 		var result = new List<Rectangle>();
 
-		foreach (var passenger in this.Passengers)
+		foreach (var passenger in this.AttachedPassengers)
+		{
 			foreach (var render in passenger.TraitsImplementing<IRender>())
 				result.AddRange(render.ScreenBounds(passenger, wr));
+		}
 
 		return result;
 	}
