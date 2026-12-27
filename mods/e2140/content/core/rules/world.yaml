@@ -47,6 +47,7 @@ World:
 	# Required for warhead debug overlays.
 	WarheadDebugOverlay:
 	# Required for pathfinder debug overlays.
+	PathFinderOverlay:
 	HierarchicalPathFinderOverlay:
 	# Required for buildable area checks.
 	BuildingInfluence:
