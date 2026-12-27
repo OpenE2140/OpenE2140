@@ -1,6 +1,4 @@
 ﻿using OpenRA.Activities;
-using OpenRA.Mods.Common;
-using OpenRA.Mods.Common.Activities;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Mods.OpenE2140.Extensions;
 using OpenRA.Primitives;
@@ -16,8 +14,7 @@ public class AttackAttachedCargoInfo : AttackFollowInfo
 	}
 }
 
-
-public class AttackAttachedCargo : AttackFollow, INotifyPassengerEntered, INotifyPassengerExited, INotifyStanceChanged
+public partial class AttackAttachedCargo : AttackFollow, INotifyPassengerEntered, INotifyPassengerExited
 {
 	private readonly List<Armament> armaments = [];
 	private readonly Dictionary<Actor, AttackBase> paxAttackBases = [];
@@ -74,7 +71,13 @@ public class AttackAttachedCargo : AttackFollow, INotifyPassengerEntered, INotif
 	void INotifyPassengerExited.OnPassengerExited(Actor self, Actor passenger)
 	{
 		// TODO: multiple AttackBases? Engine (mainly AutoTarget) does not properly support them (yet), so there's no point.
-		this.paxAttackBases.Remove(passenger);
+		if (this.paxAttackBases.Remove(passenger, out var ab) && ab is AttackFollow attackFollow)
+		{
+			// Clear the passenger's both RequestedTarget and OpportunityTarget so AutoTarget doesn't
+			// pick up a stale cargo target after unloading.
+			attackFollow.SetRequestedTarget(Target.Invalid, false);
+			attackFollow.OnStopOrder(passenger);
+		}
 
 		this.paxAutoTargets.Remove(passenger);
 
@@ -182,174 +185,8 @@ public class AttackAttachedCargo : AttackFollow, INotifyPassengerEntered, INotif
 		if (!hasFollow && hasFrontal)
 			return new AttackFrontalActivity(self, this, newTarget, allowMove, forceAttack, targetLineColor);
 
-		var parentActivity = new AttackFollowAttackActivity(this.paxAttackBases, newTarget, forceAttack);
+		var parentActivity = new AttackFollowAttackActivity(this, newTarget, forceAttack);
 
 		return parentActivity.WithChild(base.GetAttackActivity(self, source, newTarget, allowMove, forceAttack, targetLineColor));
-	}
-
-	private class AttackFollowAttackActivity : Activity
-	{
-		private readonly Dictionary<Actor, AttackFollow> followAttacks;
-		private readonly bool forceAttack;
-		private readonly Target target;
-
-
-		public AttackFollowAttackActivity(Dictionary<Actor, AttackBase> paxAttackBases, in Target target, bool forceAttack)
-		{
-			this.target = target;
-			this.forceAttack = forceAttack;
-			this.followAttacks = paxAttackBases.Where(p => p.Value is AttackFollow).Select(p => (p.Key, (AttackFollow)p.Value)).ToDictionary();
-
-			this.ChildHasPriority = false;
-		}
-
-		protected override void OnFirstRun(Actor self)
-		{
-			if (!this.target.IsValidFor(self))
-			{
-				this.Cancel(self);
-				return;
-			}
-
-			foreach (var attack in this.followAttacks.Values)
-			{
-				if (attack.RequestedTarget != this.target)
-				{
-					attack.SetRequestedTarget(this.target, this.forceAttack);
-				}
-			}
-		}
-
-		public override void Cancel(Actor self, bool keepQueue = false)
-		{
-			base.Cancel(self, keepQueue);
-
-			foreach (var (actor, _) in this.followAttacks)
-			{
-				actor.CurrentActivity?.ActivitiesImplementing<Activity>().FirstOrDefault()?.Cancel(actor);
-			}
-		}
-
-		protected override void OnLastRun(Actor self)
-		{
-			foreach (var (actor, ab) in this.followAttacks)
-			{
-				if (ab is AttackFollow attackFollow)
-				{
-					attackFollow.ClearRequestedTarget();
-				}
-				else
-				{
-					actor.CurrentActivity?.ActivitiesImplementing<Activity>().FirstOrDefault()?.Cancel(actor);
-				}
-			}
-		}
-
-		public override IEnumerable<TargetLineNode> TargetLineNodes(Actor self)
-		{
-			return this.ChildActivity?.TargetLineNodes(self) ?? [];
-		}
-	}
-
-	private class AttackFrontalActivity : Activity
-	{
-		private readonly AttackAttachedCargo attackAttachedCargo;
-		private readonly IMove? move;
-		private readonly IFacing? facing;
-		private readonly bool forceAttack;
-		private readonly Color? targetLineColor;
-		private Target target;
-
-		public AttackFrontalActivity(Actor self, AttackAttachedCargo attackAttachedCargo, in Target target, bool allowMove, bool forceAttack, Color? targetLineColor = null)
-		{
-			this.attackAttachedCargo = attackAttachedCargo;
-			this.move = allowMove ? self.TraitOrDefault<IMove>() : null;
-			this.facing = self.TraitOrDefault<IFacing>();
-			this.target = target;
-			this.forceAttack = forceAttack;
-			this.targetLineColor = targetLineColor;
-			this.ChildHasPriority = false;
-		}
-
-		protected override void OnFirstRun(Actor self)
-		{
-			if (!this.target.IsValidFor(self))
-			{
-				this.Cancel(self);
-				return;
-			}
-
-			this.attackAttachedCargo.SetRequestedTarget(this.target, this.forceAttack);
-		}
-
-		public override bool Tick(Actor self)
-		{
-			if (this.IsCanceling)
-				return true;
-
-			// Let any active move child finish first.
-			if (!this.TickChild(self))
-				return false;
-
-			this.target = this.target.Recalculate(self.Owner, out _);
-			if (!this.target.IsValidFor(self))
-				return true;
-
-			var pax = this.attackAttachedCargo.paxAttackBases;
-			if (!pax.Values.Any(ab => ab.ChooseArmamentsForTarget(this.target, this.forceAttack).Any()))
-				return true;
-
-			var frontalAttacks = pax.Values.OfType<AttackFrontal>().ToList();
-			if (frontalAttacks.Count == 0)
-				return true;
-
-			var maxRange = frontalAttacks.Max(a => a.GetMaximumRangeVersusTarget(this.target));
-			var minRange = frontalAttacks.Max(a => a.GetMinimumRange());
-
-			var leeway = this.attackAttachedCargo.Info.RangeMargin.Length;
-			if (leeway != 0 && this.target.Type == TargetType.Actor && this.target.Actor.Info.HasTraitInfo<IMoveInfo>())
-			{
-				var preferMinRange = Math.Min(minRange.Length + leeway, maxRange.Length);
-				var preferMaxRange = Math.Max(maxRange.Length - leeway, minRange.Length);
-				maxRange = new WDist((maxRange.Length - leeway).Clamp(preferMinRange, preferMaxRange));
-			}
-
-			var pos = self.CenterPosition;
-			var inRange = this.target.IsInRange(pos, maxRange)
-				&& (minRange.Length == 0 || !this.target.IsInRange(pos, minRange));
-
-			if (!inRange)
-			{
-				if (this.move == null)
-					return true;
-
-				this.QueueChild(this.move.MoveWithinRange(this.target, minRange, maxRange, this.target.CenterPosition, this.targetLineColor));
-				return false;
-			}
-
-			// In range: turn toward the target.
-			var attack = frontalAttacks.FirstOrDefault(a => !a.TargetInFiringArc(self, this.target, a.Info.FacingTolerance));
-			if (this.facing != null && attack != null)
-			{
-				// Don't queue a Turn activity: Executing a child takes an additional tick during which the target may have moved again.
-				this.facing.Facing = Util.TickFacing(this.facing.Facing, (attack.GetTargetPosition(pos, this.target) - pos).Yaw, this.facing.TurnSpeed);
-			}
-
-			// Attacking itself is performed in AttackAttachedCargo.DoAttack() (by calling armaments).
-			// Final firing arc check is AttackAttachedCargo.CanAttack().
-
-			return false;
-		}
-
-		protected override void OnLastRun(Actor self)
-		{
-			this.attackAttachedCargo.ClearRequestedTarget();
-		}
-
-		public override IEnumerable<TargetLineNode> TargetLineNodes(Actor self)
-		{
-			if (this.targetLineColor != null)
-				yield return new TargetLineNode(this.target, this.targetLineColor.Value);
-		}
 	}
 }
