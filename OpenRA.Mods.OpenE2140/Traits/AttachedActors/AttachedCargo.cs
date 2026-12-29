@@ -13,7 +13,15 @@ namespace OpenRA.Mods.OpenE2140.Traits.AttachedActors;
 public class AttachedCargoInfo : CargoInfo
 {
 	[Desc("The Z-Offset to ensure the passenger is drawn on top of the current actor.")]
-	public int ZOffset = 1;
+	public readonly int ZOffset = 1;
+
+	[Desc("Percentage of passenger MaxHP that the current (Cargo) actor will receive less damage.",
+		"If greater than zero, current (Cargo) actor receives less damage based on MaxHP of passenger.",
+		$"If zero, damage recieved current (Cargo) actor won't be modified by {nameof(AttachedCargo)}.")]
+	public readonly int PassengerHealthDamageReduction = 30;
+
+	[Desc("Maximum damage modifier of passenger's MaxHP that the current (Cargo) actor will receive less damage.")]
+	public readonly int PassengerHealthDamageMaxReduction = 50;
 
 	public override object Create(ActorInitializer init)
 	{
@@ -21,9 +29,10 @@ public class AttachedCargoInfo : CargoInfo
 	}
 }
 
-public class AttachedCargo : Cargo, IRender, ITick, INotifyPassengerEntered, INotifyPassengerExited
+public class AttachedCargo : Cargo, IRender, ITick, INotifyPassengerEntered, INotifyPassengerExited, IDamageModifier
 {
 	private readonly AttachedCargoInfo info;
+	private readonly Health health;
 	private readonly BooleanExpression? externalConditionExpression;
 	private readonly ProximityExternalCondition? proximityExternalCondition;
 	private readonly Dictionary<Actor, int> passengerExternalConditions = [];
@@ -33,6 +42,7 @@ public class AttachedCargo : Cargo, IRender, ITick, INotifyPassengerEntered, INo
 		: base(init, info)
 	{
 		this.info = info;
+		this.health = init.Self.Trait<Health>();
 		this.proximityExternalCondition = init.Self.TraitOrDefault<ProximityExternalCondition>();
 		if (this.proximityExternalCondition != null)
 		{
@@ -139,6 +149,19 @@ public class AttachedCargo : Cargo, IRender, ITick, INotifyPassengerEntered, INo
 
 		if (this.passengerExternalConditions.Remove(passenger, out var token))
 			passenger.RevokeCondition(token);
+	}
+
+	int IDamageModifier.GetDamageModifier(Actor attacker, Damage damage)
+	{
+		if (this.info.PassengerHealthDamageReduction <= 0 || damage.Value < 0 || this.PassengerCount == 0)
+			return 100;
+
+		var bestMaxHpHealth = this.AttachedPassengers.Select(a => a.Trait<IHealth>()).MaxByOrDefault(h => h.MaxHP);
+		if (bestMaxHpHealth == null)
+			return 100;
+
+		var increaseHp = bestMaxHpHealth.MaxHP * this.info.PassengerHealthDamageReduction / 100;
+		return 100 - Math.Clamp(increaseHp * 100 / this.health.MaxHP, 0, 50);
 	}
 
 	IEnumerable<IRenderable> IRender.Render(Actor self, WorldRenderer wr)
