@@ -32,6 +32,6 @@ Player:
 	Researchable@NuclearWeapons:
 		Id: NuclearWeapons
 		Name: research-nuclearweapons-name
-		Duration: 21000
+		Duration: 7500
 		Level: 5
 		Factions: ed
