@@ -168,11 +168,35 @@ public class AttachedCargo : Cargo, IRender, ITick, INotifyPassengerEntered, INo
 	{
 		var result = new List<IRenderable>();
 
+		var minZOffset = 0;
 		foreach (var passenger in this.AttachedPassengers)
 		{
 			foreach (var render in passenger.TraitsImplementing<IRender>())
+			{
 				foreach (var renderable in render.Render(passenger, wr))
-					result.Add(renderable.WithZOffset(renderable.ZOffset + this.info.ZOffset));
+				{
+					result.Add(renderable);
+
+					minZOffset = Math.Min(minZOffset, renderable.ZOffset);
+				}
+			}
+		}
+
+		// Hack: "fix" ZOffsets so they're correctly layered.
+		// Details: Most actors use negative ZOffsets for "lower" / "base" sequences (e.g. mech legs)
+		// and zero (or slightly positive) ZOffsets for "upper" / "addon" sequences (e.g. mech turrets).
+		// This means that with no changes to attached actors' rendering, the order of rendered sequences is (top-bottom) this (UCS mech example):
+		// - mech turret
+		// - AttachedCargo actor (e.g. WTP 100)
+		// - mech legs
+		// Naturally this is incorrect (legs will be hidden). Better solution is to rework ZOffsets on all actors and sequences/sprites again
+		// and take into account this.
+
+		// TODO: resolve this.
+		for (var i = 0; i < result.Count; i++)
+		{
+			var renderable = result[i];
+			result[i] = renderable.WithZOffset(renderable.ZOffset - minZOffset + this.info.ZOffset);
 		}
 
 		return result;
