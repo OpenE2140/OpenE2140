@@ -458,7 +458,7 @@
 		Modifier: 55
 		RequiresCondition: decreasedspeed
 	# Vehicles can enter Cargo actors.
-	Passenger:
+	AttachedPassenger:
 		CargoType: Vehicle
 		Weight: 6
 

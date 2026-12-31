@@ -21,6 +21,12 @@ ucs_vehicles_goliath:
 		Locomotor: light_vehicle
 	RevealsShroud:
 		Range: 2c896
+	# Goliath currently isn't allowed to attack, when inside AttachedCargo actor.
+	# TODO: fix this (AttachedCargo actor needs to be destroyed too, when Goliath explodes)
+	-AttachedPassenger:
+	Passenger:
+		CargoType: Vehicle
+		Weight: 6
 	FireWarheadsOnDeath@Default:
 		RequiresCondition: !triggered
 	FireWarheadsOnDeath@Triggered:
